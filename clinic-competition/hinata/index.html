@@ -14,6 +14,7 @@
   --yamabuki:#F0AE2E;
   --terra:#D35F38;
   --green:#2E5B47;
+  --orange:#E8762E;
   --sage:#A9BFA6;
   --sky:#CFDDD8;
   --sumi:#24221F;
@@ -87,9 +88,9 @@ img,svg{display:block}
 .sec-title small{display:block;font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.26em;color:var(--sumi-2);margin-bottom:6px}
 
 /* ---------- hours ---------- */
-.hours{background:var(--green);color:var(--paper);overflow:hidden}
-.hours .sec-no{color:var(--yamabuki)}
-.hours .sec-title small{color:var(--sage)}
+.hours{background:var(--orange);color:var(--paper);overflow:hidden}
+.hours .sec-no{color:var(--paper)}
+.hours .sec-title small{color:#FFE6CF}
 .tbl{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--paper);color:var(--sumi);box-shadow:6px 6px 0 var(--sumi)}
 .tbl th,.tbl td{text-align:center;padding:14px 0;border-bottom:1.5px solid var(--line)}
 .tbl thead th{font-family:var(--mincho);font-weight:700;font-size:17px;background:var(--sumi);color:var(--paper);padding:10px 0}
@@ -98,14 +99,14 @@ img,svg{display:block}
 .tbl td svg{width:26px;height:26px;margin:auto}
 .tbl td.off{font-family:var(--mincho);font-weight:700;font-size:15px;color:var(--terra)}
 .tbl tr:last-child th,.tbl tr:last-child td{border-bottom:none}
-.legend{display:flex;gap:18px;margin-top:14px;font-size:14px;color:var(--sky)}
+.legend{display:flex;gap:18px;margin-top:14px;font-size:14px;color:#FFF3E6}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend svg{width:18px;height:18px}
 .closed{margin-top:26px;border-top:1.5px solid rgba(251,246,236,.35);padding-top:20px}
-.closed dt{font-size:14px;letter-spacing:.12em;color:var(--sage)}
+.closed dt{font-size:14px;letter-spacing:.12em;color:#FFE6CF}
 .closed dd{font-family:var(--mincho);font-weight:700;font-size:22px;line-height:1.5;margin-top:2px}
-.closed dd em{font-style:normal;background:var(--yamabuki);color:var(--sumi);padding:0 6px}
-.note{font-size:15px;color:var(--sky);margin-top:12px}
+.closed dd em{font-style:normal;background:var(--paper);color:var(--sumi);padding:0 6px}
+.note{font-size:15px;color:#FFF3E6;margin-top:12px}
 .telbox{display:block;margin-top:28px;background:var(--yamabuki);color:var(--sumi);padding:20px;box-shadow:6px 6px 0 var(--sumi)}
 .telbox small{font-size:14px;font-weight:700}
 .telbox strong{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.1;letter-spacing:.02em;white-space:nowrap}
@@ -241,17 +242,17 @@ img,svg{display:block}
 .pol p{margin-top:8px;color:var(--sumi-2);font-size:16px}
 
 /* 08 director */
-.director{background:var(--green);color:var(--paper)}
-.director .sec-no{color:var(--yamabuki)}
-.director .sec-title small{color:var(--sage)}
+.director{background:var(--yamabuki);color:var(--sumi)}
+.director .sec-no{color:var(--terra)}
+.director .sec-title small{color:var(--sumi-2)}
 .dir-photo{width:78%;max-width:360px;aspect-ratio:4/5;margin:0 0 30px auto;border-radius:999px 999px 0 0;background:#E9A07E}
 .dir-photo img{object-position:20% 20%}
 .dir-quote{font-family:var(--mincho);font-weight:900;font-size:27px;line-height:1.55}
-.dir-quote em{font-style:normal;background:linear-gradient(transparent 58%,rgba(240,174,46,.75) 58%)}
-.dir-txt{margin-top:18px;color:#E5ECE6}
+.dir-quote em{font-style:normal;background:linear-gradient(transparent 58%,rgba(251,246,236,.9) 58%)}
+.dir-txt{margin-top:18px;color:#3A352E}
 .dir-txt p+p{margin-top:12px}
-.sign{margin-top:22px;font-size:15px;color:var(--sage)}
-.sign b{display:block;font-family:var(--mincho);font-size:26px;color:var(--paper);letter-spacing:.1em}
+.sign{margin-top:22px;font-size:15px;color:var(--sumi-2)}
+.sign b{display:block;font-family:var(--mincho);font-size:26px;color:var(--sumi);letter-spacing:.1em}
 
 /* 09 first visit */
 .first{background:var(--paper)}
@@ -438,7 +439,7 @@ details[open] .pm{transform:rotate(45deg)}
         <rect x="709" y="470" width="12" height="170" fill="#24221F"/>
         <path d="M-10 560 A95 95 0 0 1 180 560 Z" fill="#2E5B47" opacity=".9" style="mix-blend-mode:multiply"/>
         <!-- ground -->
-        <rect x="0" y="735" width="800" height="165" fill="#2E5B47"/>
+        <rect x="0" y="735" width="800" height="165" fill="#24221F"/>
         <!-- diagonal road band -->
         <path d="M250 900 L480 735 L560 735 L360 900 Z" fill="url(#stripe)"/>
         <path d="M480 735 L560 735 L540 750 L462 750 Z" fill="#24221F" opacity=".5"/>
