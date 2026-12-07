@@ -26,6 +26,9 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
+body,*{font-variant-numeric:lining-nums}
+br.sp{display:inline}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 body{font-family:var(--gothic);color:var(--sumi);background:var(--kinari);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -80,7 +83,7 @@ img,svg{display:block}
 .sec{position:relative;padding:72px 18px}
 .sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:28px}
 .sec-no{font-family:var(--serif);font-weight:500;font-size:84px;line-height:.75;color:var(--terra)}
-.sec-title{font-family:var(--mincho);font-weight:900;font-size:32px;line-height:1.2;letter-spacing:.06em}
+.sec-title{font-family:var(--mincho);font-weight:900;font-size:30px;line-height:1.2;letter-spacing:.06em}
 .sec-title small{display:block;font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.26em;color:var(--sumi-2);margin-bottom:6px}
 
 /* ---------- hours ---------- */
@@ -129,7 +132,6 @@ img,svg{display:block}
 .bar a.call{background:var(--yamabuki);color:var(--sumi)}
 .bar a + a{border-left:1px solid rgba(251,246,236,.2)}
 
-.next{padding:60px 18px 140px;text-align:center;color:var(--sumi-2);font-size:14px;letter-spacing:.2em}
 
 /* ================= PC ================= */
 @media (min-width:1024px){
@@ -176,11 +178,196 @@ img,svg{display:block}
   .telbox strong{font-size:54px}
   .bar{display:none}
   .news .btn{display:inline-flex;flex-direction:row;align-items:center;padding:14px 22px;font-size:16px}
-  .next{padding-bottom:80px}
 }
 @media (min-width:1300px){
   .wordmark{font-size:250px}
   .catch{right:200px}
+}
+
+/* ================= 04〜13 ================= */
+.sec-lead{font-family:var(--mincho);font-weight:700;font-size:25px;line-height:1.6;letter-spacing:.04em}
+.txt{margin-top:16px;color:var(--sumi-2)}
+.sec .btn{margin-top:26px}
+.photo{position:relative;background:var(--yamabuki);border:2px solid var(--sumi);box-shadow:6px 6px 0 var(--sumi);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(1.05);mix-blend-mode:multiply}
+.photo.sage{background:var(--sage)}
+.photo.terra{background:#E9A07E}
+.photo.sky{background:var(--sky)}
+.cap{position:absolute;left:0;bottom:0;background:var(--sumi);color:var(--paper);font-size:14px;font-weight:700;padding:4px 12px}
+.temp{position:absolute;right:8px;top:8px;background:var(--paper);font-size:11px;padding:1px 8px;border:1px solid var(--sumi)}
+
+/* 04 about */
+.about{background:var(--kinari)}
+.about-art{position:relative;margin-top:36px;height:340px}
+.about-art .photo{position:absolute;left:0;top:0;width:68%;height:100%;border-radius:999px 999px 0 0}
+.about-art .disc{position:absolute;right:0;top:30px;width:44%;aspect-ratio:1;border-radius:50%;background:var(--terra);border:2px solid var(--sumi)}
+.about-art .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(180deg,transparent 50%,var(--yamabuki) 50%)}
+.about-art .bubble{position:absolute;right:4%;bottom:6px;background:var(--paper);border:2px solid var(--sumi);padding:12px 16px;font-family:var(--mincho);font-weight:700;font-size:17px;line-height:1.5;box-shadow:4px 4px 0 var(--sumi);border-radius:18px 18px 18px 0}
+
+/* 05 services */
+.services{background:var(--paper)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svc a{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px 14px 46px;background:var(--kinari);border:2px solid var(--sumi);box-shadow:4px 4px 0 var(--sumi);transition:transform .15s,box-shadow .15s}
+.svc a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sumi)}
+.svc a:nth-child(3n+1) .ic{background:var(--yamabuki)}
+.svc a:nth-child(3n+2) .ic{background:#E9A07E}
+.svc a:nth-child(3n) .ic{background:var(--sage)}
+.ic{width:62px;height:62px;border-radius:50%;border:2px solid var(--sumi);display:grid;place-items:center}
+.ic svg{width:40px;height:40px}
+.svc h3{font-family:var(--mincho);font-weight:900;font-size:20px;line-height:1.35}
+.svc p{display:none;font-size:15px;color:var(--sumi-2);line-height:1.75}
+.svc .arw{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:var(--sumi);color:var(--paper);display:grid;place-items:center;font-size:14px}
+
+/* 06 symptoms */
+.symptoms{background:var(--terra);color:var(--paper);overflow:hidden}
+.symptoms .sec-no{color:var(--yamabuki)}
+.symptoms .sec-title small{color:#FBD9C9}
+.sym{list-style:none;display:grid;gap:10px}
+.sym li{display:flex;align-items:center;gap:12px;background:var(--paper);color:var(--sumi);padding:14px 16px;font-weight:700;font-size:17px;border:2px solid var(--sumi);box-shadow:4px 4px 0 var(--sumi)}
+.sym li svg{width:26px;height:26px;flex:none}
+.sym-msg{margin-top:30px;font-family:var(--mincho);font-weight:700;font-size:21px;line-height:1.7}
+.symptoms .wrap{position:relative;z-index:1}
+.sym-deco{position:absolute;left:-70px;bottom:-70px;width:220px;height:220px;opacity:.9;pointer-events:none}
+.symptoms .btn{background:var(--yamabuki);color:var(--sumi)}
+.director .btn,.access .btn{color:var(--sumi)}
+
+/* 07 policy */
+.policy{background:var(--kinari)}
+.pol{list-style:none;display:grid;gap:18px}
+.pol li{position:relative;background:var(--paper);border:2px solid var(--sumi);padding:22px 18px 22px;box-shadow:6px 6px 0 var(--sumi)}
+.pol .n{font-family:var(--serif);font-weight:500;font-size:64px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--sumi)}
+.pol .em{position:absolute;right:14px;top:14px;width:54px;height:54px}
+.pol h3{font-family:var(--mincho);font-weight:900;font-size:22px;margin-top:10px}
+.pol p{margin-top:8px;color:var(--sumi-2);font-size:16px}
+
+/* 08 director */
+.director{background:var(--green);color:var(--paper)}
+.director .sec-no{color:var(--yamabuki)}
+.director .sec-title small{color:var(--sage)}
+.dir-photo{width:78%;max-width:360px;aspect-ratio:4/5;margin:0 0 30px auto;border-radius:999px 999px 0 0;background:#E9A07E}
+.dir-photo img{object-position:20% 20%}
+.dir-quote{font-family:var(--mincho);font-weight:900;font-size:27px;line-height:1.55}
+.dir-quote em{font-style:normal;background:linear-gradient(transparent 58%,rgba(240,174,46,.75) 58%)}
+.dir-txt{margin-top:18px;color:#E5ECE6}
+.dir-txt p+p{margin-top:12px}
+.sign{margin-top:22px;font-size:15px;color:var(--sage)}
+.sign b{display:block;font-family:var(--mincho);font-size:26px;color:var(--paper);letter-spacing:.1em}
+
+/* 09 first visit */
+.first{background:var(--paper)}
+.box-title{display:inline-block;font-weight:700;font-size:16px;background:var(--sumi);color:var(--paper);padding:4px 14px;margin:30px 0 14px}
+.bring{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.bring li{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;background:var(--kinari);border:2px solid var(--sumi);padding:8px 14px;border-radius:99px}
+.bring li small{font-weight:400;font-size:13px;color:var(--sumi-2)}
+.bring li i{width:12px;height:12px;border-radius:50%;background:var(--yamabuki);border:1.5px solid var(--sumi);flex:none}
+.flow{list-style:none;display:grid;gap:0;counter-reset:s}
+.flow li{position:relative;display:grid;grid-template-columns:70px 1fr;align-items:center;gap:14px;padding:12px 0}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:34px;top:76px;height:calc(100% - 64px);border-left:2.5px dashed var(--sumi)}
+.step{width:70px;height:70px;border-radius:50%;border:2px solid var(--sumi);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--yamabuki);line-height:1}
+.flow li:nth-child(2) .step{background:#E9A07E}
+.flow li:nth-child(3) .step{background:var(--sage)}
+.flow li:nth-child(4) .step{background:var(--sky)}
+.step small{font-family:var(--serif);font-weight:600;font-size:11px;letter-spacing:.1em}
+.step b{font-family:var(--serif);font-weight:600;font-size:28px}
+.flow h3{font-family:var(--mincho);font-weight:700;font-size:20px;line-height:1.4}
+
+/* 10 facility */
+.facility{background:var(--kinari);overflow:hidden}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:6px 18px 20px}
+.gal figure{flex:none;width:78%;scroll-snap-align:start}
+.gal .photo{aspect-ratio:4/3}
+.gal figure:first-child .photo{border-radius:999px 999px 0 0}
+.gal-hint{font-size:14px;color:var(--sumi-2);margin-top:4px}
+
+/* 11 FAQ */
+.faq{background:var(--paper)}
+.qa{border-top:2px solid var(--sumi)}
+.qa details{border-bottom:1.5px solid var(--line)}
+.qa summary{list-style:none;display:grid;grid-template-columns:40px 1fr 30px;align-items:center;gap:12px;padding:18px 0;cursor:pointer;font-weight:700;font-size:17px;line-height:1.55}
+.qa summary::-webkit-details-marker{display:none}
+.badge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:22px;border:2px solid var(--sumi)}
+.badge.q{background:var(--yamabuki)}
+.badge.a{background:var(--sage)}
+.pm{width:30px;height:30px;border-radius:50%;background:var(--sumi);color:var(--paper);display:grid;place-items:center;font-size:18px;transition:transform .2s}
+details[open] .pm{transform:rotate(45deg)}
+.qa .ans{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:0 0 20px;color:var(--sumi-2)}
+.qa .ans p{padding-top:6px}
+
+/* 12 access */
+.access{background:var(--sumi);color:var(--paper)}
+.access .sec-no{color:var(--yamabuki)}
+.access .sec-title small{color:var(--sage)}
+.map{position:relative;border:2px solid var(--paper);box-shadow:6px 6px 0 var(--yamabuki);background:var(--kinari);aspect-ratio:4/3}
+.map svg{width:100%;height:100%}
+.map .temp{color:var(--sumi)}
+.addr{margin-top:28px}
+.addr h3{font-family:var(--mincho);font-weight:900;font-size:24px}
+.addr dl{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:16px}
+.addr dt{font-weight:700;color:var(--yamabuki);white-space:nowrap}
+.addr dd a{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1}
+.access .tbl{margin-top:28px;box-shadow:6px 6px 0 var(--yamabuki)}
+.access .photo{margin-top:30px;aspect-ratio:16/9;border-color:var(--paper);box-shadow:6px 6px 0 var(--terra)}
+.access .btn{background:var(--yamabuki)}
+
+/* 13 footer */
+.ft{background:var(--kinari);padding:56px 18px 120px;position:relative;overflow:hidden}
+.ft .logo{box-shadow:none;background:none;padding:0}
+.ft-info{margin-top:20px;font-size:15px;color:var(--sumi-2);line-height:1.9}
+.ft-info a{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--sumi)}
+.ft-hours{margin-top:16px;font-size:15px;border:2px solid var(--sumi);padding:12px 14px;background:var(--paper)}
+.ft-hours b{display:inline-block;min-width:8em}
+.ft-links{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:28px;border-top:2px solid var(--sumi);padding-top:18px}
+.ft-links a{display:block;padding:8px 0;font-weight:700;font-size:15px}
+.ft-links a::before{content:"→ ";color:var(--terra)}
+.copy{margin-top:30px;font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--sumi-2)}
+.ft-mark{position:absolute;right:-.06em;bottom:-.18em;font-family:var(--serif);font-weight:500;font-size:34vw;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(36,34,31,.35);pointer-events:none;white-space:nowrap}
+
+@media (min-width:1024px){
+  .wrap{max-width:1240px;margin:0 auto}
+  .sec-lead{font-size:34px}
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .about-art{margin-top:0;height:480px}
+  .about-art .bubble{font-size:20px}
+  .svc{grid-template-columns:repeat(3,1fr);gap:24px}
+  .svc a{padding:28px 26px 56px}
+  .svc p{display:block}
+  .svc h3{font-size:24px}
+  .ic{width:76px;height:76px}.ic svg{width:48px;height:48px}
+  .services .head-row,.symptoms .head-row,.first .head-row,.faq .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+  .services .head-row .btn,.faq .head-row .btn{margin-top:0;margin-bottom:28px;flex-direction:row;align-items:center;padding:14px 22px;font-size:16px}
+  .symptoms .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:70px;align-items:start}
+  .sym{grid-template-columns:1fr 1fr}
+  .symptoms .btn{display:inline-flex;flex-direction:row;align-items:center;padding:14px 22px;font-size:16px}
+  .sym-deco{width:360px;height:360px;left:-110px;bottom:-110px}
+  .pol{grid-template-columns:repeat(4,1fr);gap:22px}
+  .pol li{padding:28px 22px}
+  .pol .n{font-size:84px}
+  .director .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:center}
+  .dir-photo{width:100%;max-width:440px;margin:0}
+  .dir-quote{font-size:38px}
+  .sec .btn{display:inline-flex;flex-direction:row;align-items:center;padding:14px 22px;font-size:16px;gap:16px}
+  .sec .btn .arw{align-self:center;margin-top:0}
+  br.sp{display:none}
+  .pol h3{font-size:19px}
+  .first .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:70px}
+  .flow{grid-template-columns:repeat(4,1fr);gap:16px}
+  .flow li{grid-template-columns:1fr;justify-items:start;padding:0}
+  .flow li:not(:last-child)::after{left:78px;top:34px;width:calc(100% - 62px);height:0;border-left:none;border-top:2.5px dashed var(--sumi)}
+  .step{width:78px;height:78px}
+  .gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;overflow:visible;margin:0;padding:6px 0 0;gap:22px}
+  .gal figure{width:auto}
+  .gal .photo{aspect-ratio:auto;height:100%}
+  .gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .gal figure:nth-child(2),.gal figure:nth-child(3){grid-column:span 2}
+  .gal figure:nth-child(4),.gal figure:nth-child(5){grid-column:span 2}
+  .gal-hint{display:none}
+  .qa summary{font-size:19px;padding:22px 0}
+  .access .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:start}
+  .addr{margin-top:0}
+  .ft{padding:90px 48px 200px}
+  .ft .wrap{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:56px}
+  .ft-links{margin-top:0;border-top:none;padding-top:0}
+  .ft-mark{font-size:300px}
 }
 </style>
 </head>
@@ -203,7 +390,7 @@ img,svg{display:block}
     <span class="logo-txt">ひなた内科クリニック<small>HINATA MEDICAL CLINIC</small></span>
   </a>
   <nav class="hd-nav" aria-label="メインメニュー">
-    <a href="#">当院について</a><a href="#">診療案内</a><a href="#">医師紹介</a><a href="#">初めての方へ</a><a href="#">よくあるご質問</a><a href="#hours">診療時間・アクセス</a>
+    <a href="#about">当院について</a><a href="#services">診療案内</a><a href="#director">医師紹介</a><a href="#first">初めての方へ</a><a href="#faq">よくあるご質問</a><a href="#access">診療時間・アクセス</a>
   </nav>
   <div class="hd-right">
     <a class="hd-tel" href="tel:00-0000-0000"><small>お電話でのお問い合わせ</small><b>00-0000-0000</b></a>
@@ -295,9 +482,9 @@ img,svg{display:block}
     </div>
 
     <div class="ctas">
-      <a class="btn primary" href="#">診療案内を見る<span class="arw">→</span></a>
-      <a class="btn" href="#">初めて受診される方へ<span class="arw">→</span></a>
-      <a class="btn" href="#hours">診療時間・アクセス<span class="arw">→</span></a>
+      <a class="btn primary" href="#services">診療案内を見る<span class="arw">→</span></a>
+      <a class="btn" href="#first">初めて受診される方へ<span class="arw">→</span></a>
+      <a class="btn" href="#access">診療時間・アクセス<span class="arw">→</span></a>
     </div>
   </div>
 </section>
@@ -363,8 +550,224 @@ img,svg{display:block}
 </section>
 </div>
 
-<p class="next">04 当院について 以降は、方向性の確認後に制作します</p>
+<!-- ================= 04 ABOUT ================= -->
+<section class="sec about" id="about">
+ <div class="wrap">
+  <div>
+   <div class="sec-head"><span class="sec-no">04</span><h2 class="sec-title"><small>ABOUT US</small>当院について</h2></div>
+   <p class="sec-lead">地域の皆様が、<br>気軽に相談できる<br>クリニックへ。</p>
+   <p class="txt">私たちは、地域にお住まいの皆様が安心して毎日を過ごせるよう、身近な医療機関として健康をサポートしています。急な体調不良はもちろん、生活習慣病の治療や健康診断後のご相談など、幅広い健康のお悩みに対応しています。患者さんとの対話を大切にし、それぞれの生活環境やお気持ちに配慮した診療を心がけています。</p>
+   <a class="btn" href="#">当院について詳しく見る<span class="arw">→</span></a>
+  </div>
+  <div class="about-art">
+   <div class="disc"></div>
+   <div class="photo sage"><img src="img/waiting.jpg" alt="自然光が入る明るい待合室（イメージ）"></div>
+   <p class="bubble">どんな小さなことでも、<br>お話しください。</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 05 SERVICES ================= -->
+<section class="sec services" id="services">
+ <div class="wrap">
+  <div class="head-row">
+   <div class="sec-head"><span class="sec-no">05</span><h2 class="sec-title"><small>MEDICAL SERVICES</small>診療案内</h2></div>
+  </div>
+  <div class="svc">
+   <a href="#"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24221F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="5" width="10" height="28" rx="5"/><circle cx="24" cy="37" r="7" fill="#D35F38"/><path d="M24 30V16"/><path d="M33 12h5M33 18h4M33 24h5"/></svg></span><h3>一般内科</h3><p>発熱、咳、喉の痛み、頭痛、腹痛、めまいなど、日常生活の中で起こるさまざまな体調不良について診療を行います。</p><span class="arw">→</span></a>
+   <a href="#"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24221F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 12-17 22-17 22z" fill="#FBF6EC"/><path d="M10 24h8l3-6 5 11 3-5h9"/></svg></span><h3>生活習慣病</h3><p>高血圧、糖尿病、脂質異常症などの診療を行い、患者さんの生活に合わせた継続的な健康管理をサポートします。</p><span class="arw">→</span></a>
+   <a href="#"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24221F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8c-7 0-11 7-11 15s4 16 11 16c5 0 6-4 4-8-2-3-2-6 0-9 3-5 2-14-4-14z" fill="#D35F38"/><path d="M30 8c7 0 11 7 11 15s-4 16-11 16c-5 0-6-4-4-8 2-3 2-6 0-9-3-5-2-14 4-14z" fill="#FBF6EC"/><path d="M22 26l-2 16M26 26l2 16"/></svg></span><h3>腎臓内科</h3><p>腎機能の低下、尿たんぱく、血尿、むくみなど、腎臓に関する症状や検査結果についてご相談いただけます。</p><span class="arw">→</span></a>
+   <a href="#"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24221F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="28" height="33" rx="2" fill="#FBF6EC"/><rect x="17" y="5" width="14" height="8" rx="2" fill="#F0AE2E"/><path d="M16 22l3 3 5-6M27 22h6M16 33l3 3 5-6M27 33h6"/></svg></span><h3>健康診断・<br>各種検査</h3><p>病気の早期発見や健康管理のための各種検査、健康診断後のご相談に対応します。</p><span class="arw">→</span></a>
+   <a href="#"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24221F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l14 6v10c0 10-6 17-14 20-8-3-14-10-14-20V12z" fill="#FBF6EC"/><path d="M24 17v14M17 24h14" stroke="#D35F38" stroke-width="4"/></svg></span><h3>予防接種</h3><p>感染症の予防や健康維持のため、各種予防接種を行っています。接種内容についてはお問い合わせください。</p><span class="arw">→</span></a>
+   <a href="#"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#24221F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11h24v16H17l-6 5v-5H7z" fill="#FBF6EC"/><path d="M35 19h6v14h-4v4l-5-4H21v-2" /><circle cx="14" cy="19" r="1.2" fill="#24221F"/><circle cx="19" cy="19" r="1.2" fill="#24221F"/><circle cx="24" cy="19" r="1.2" fill="#24221F"/></svg></span><h3>健康相談</h3><p>健康診断で気になる結果があった方や、体調について不安を感じている方も、お気軽にご相談ください。</p><span class="arw">→</span></a>
+  </div>
+  <a class="btn" href="#">診療案内を詳しく見る<span class="arw">→</span></a>
+ </div>
+</section>
+
+<!-- ================= 06 SYMPTOMS ================= -->
+<section class="sec symptoms" id="symptoms">
+ <svg class="sym-deco" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#F0AE2E"/><path d="M4 100 A96 96 0 0 1 196 100 Z" fill="#24221F" opacity=".85"/></svg>
+ <div class="wrap">
+  <div>
+   <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title"><small>CHECK</small>こんな症状で<br>お悩みでは<br>ありませんか？</h2></div>
+   <p class="sym-msg">気になる症状や健康上のお悩みがございましたら、お気軽にご相談ください。</p>
+   <a class="btn" href="tel:00-0000-0000">まずはお電話でご相談ください<span class="arw">→</span></a>
+  </div>
+  <ul class="sym">
+   <li><svg viewBox="0 0 26 26"><use href="#chk"/></svg>咳や喉の痛みが続いている</li>
+   <li><svg viewBox="0 0 26 26"><use href="#chk"/></svg>頭痛やめまいがある</li>
+   <li><svg viewBox="0 0 26 26"><use href="#chk"/></svg>疲れやすく、体がだるい</li>
+   <li><svg viewBox="0 0 26 26"><use href="#chk"/></svg>血圧や血糖値が気になる</li>
+   <li><svg viewBox="0 0 26 26"><use href="#chk"/></svg>足や顔のむくみが気になる</li>
+   <li><svg viewBox="0 0 26 26"><use href="#chk"/></svg>健康診断で異常を指摘された</li>
+   <li><svg viewBox="0 0 26 26"><use href="#chk"/></svg>尿検査の結果が気になる</li>
+   <li><svg viewBox="0 0 26 26"><use href="#chk"/></svg>どの診療科を受診すればよいか分からない</li>
+  </ul>
+ </div>
+</section>
+
+<!-- ================= 07 POLICY ================= -->
+<section class="sec policy" id="policy">
+ <div class="wrap">
+  <div class="sec-head"><span class="sec-no">07</span><h2 class="sec-title"><small>OUR POLICY</small>当院が大切に<br class="sp">していること</h2></div>
+  <ol class="pol">
+   <li><span class="n">01</span><svg class="em" viewBox="0 0 54 54"><path d="M7 47V24L27 8l20 16v23z" fill="#F0AE2E" stroke="#24221F" stroke-width="2"/><rect x="21" y="31" width="12" height="16" fill="#24221F"/></svg><h3>身近なかかりつけ医として</h3><p>日常的な体調不良から慢性疾患の管理まで、地域の皆様が安心して相談できる医療機関を目指しています。</p></li>
+   <li><span class="n">02</span><svg class="em" viewBox="0 0 54 54"><path d="M27 6a21 21 0 0 1 0 42z" fill="#D35F38" stroke="#24221F" stroke-width="2"/><path d="M27 6a21 21 0 0 0 0 42z" fill="#A9BFA6" stroke="#24221F" stroke-width="2"/></svg><h3>患者さんとの対話を重視</h3><p>患者さんのお話を丁寧に伺い、症状や検査結果、治療方針について、できる限り分かりやすくご説明します。</p></li>
+   <li><span class="n">03</span><svg class="em" viewBox="0 0 54 54"><circle cx="18" cy="18" r="11" fill="#F0AE2E" stroke="#24221F" stroke-width="2"/><rect x="28" y="7" width="20" height="20" fill="#A9BFA6" stroke="#24221F" stroke-width="2"/><path d="M8 47l11-17 11 17z" fill="#D35F38" stroke="#24221F" stroke-width="2"/><circle cx="38" cy="38" r="9" fill="#24221F"/></svg><h3>一人ひとりに合わせた診療</h3><p>年齢や生活習慣、これまでの病歴などを考慮し、患者さんそれぞれの状況に合わせた診療を心がけています。</p></li>
+   <li><span class="n">04</span><svg class="em" viewBox="0 0 54 54"><circle cx="16" cy="27" r="11" fill="#A9BFA6" stroke="#24221F" stroke-width="2"/><circle cx="38" cy="27" r="11" fill="#F0AE2E" stroke="#24221F" stroke-width="2" style="mix-blend-mode:multiply"/><path d="M27 19v16" stroke="#24221F" stroke-width="2"/></svg><h3>地域の医療機関との連携</h3><p>より専門的な検査や治療が必要な場合には、適切な医療機関をご紹介し、患者さんが必要な医療を受けられるよう努めます。</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ================= 08 DIRECTOR ================= -->
+<section class="sec director" id="director">
+ <div class="wrap">
+  <div class="photo dir-photo"><img src="img/director.jpg" alt="院長（仮の人物写真）"><span class="temp">仮写真</span></div>
+  <div>
+   <div class="sec-head"><span class="sec-no">08</span><h2 class="sec-title"><small>MESSAGE</small>院長紹介</h2></div>
+   <p class="dir-quote"><em>安心して相談できる、</em><br><em>身近な存在でありたい。</em></p>
+   <div class="dir-txt">
+    <p>はじめまして。<br>当院では、患者さんが抱えている症状だけでなく、その背景にある生活環境や不安にも目を向けた診療を大切にしています。</p>
+    <p>健康について気になることがあっても、病院に行くべきか迷ってしまうことがあるかもしれません。そんなときに気軽に相談できる場所でありたいと考えています。</p>
+    <p>地域の皆様の健康を支える医師として、一人ひとりに誠実に向き合ってまいります。</p>
+   </div>
+   <p class="sign">ひなた内科クリニック 院長<b>〇〇 〇〇</b></p>
+   <a class="btn" href="#">院長紹介・プロフィールを見る<span class="arw">→</span></a>
+  </div>
+ </div>
+</section>
+
+<!-- ================= 09 FIRST VISIT ================= -->
+<section class="sec first" id="first">
+ <div class="wrap">
+  <div class="sec-head"><span class="sec-no">09</span><h2 class="sec-title"><small>FIRST VISIT</small>初めて<br class="sp">受診される方へ</h2></div>
+  <p class="txt" style="margin-top:0">初めてご来院される方にも、安心して受診いただけるよう、受付から診察までの流れをご案内します。</p>
+  <div class="cols">
+   <div>
+    <p class="box-title">受診時にお持ちいただくもの</p>
+    <ul class="bring">
+     <li><i></i>マイナ保険証または資格確認書など</li>
+     <li><i></i>お薬手帳</li>
+     <li><i></i>各種医療証<small>（お持ちの方）</small></li>
+     <li><i></i>紹介状<small>（お持ちの方）</small></li>
+     <li><i></i>健康診断や検査の結果<small>（お持ちの方）</small></li>
+    </ul>
+   </div>
+   <div>
+    <p class="box-title">受診の流れ</p>
+    <ol class="flow">
+     <li><span class="step"><small>STEP</small><b>01</b></span><h3>ご来院・受付</h3></li>
+     <li><span class="step"><small>STEP</small><b>02</b></span><h3>問診票の記入</h3></li>
+     <li><span class="step"><small>STEP</small><b>03</b></span><h3>診察・必要に<br>応じた検査</h3></li>
+     <li><span class="step"><small>STEP</small><b>04</b></span><h3>お会計・次回<br>受診のご案内</h3></li>
+    </ol>
+   </div>
+  </div>
+  <a class="btn primary" href="#">初めての方へのご案内<span class="arw">→</span></a>
+ </div>
+</section>
+
+<!-- ================= 10 FACILITY ================= -->
+<section class="sec facility" id="facility">
+ <div class="wrap">
+  <div class="sec-head"><span class="sec-no">10</span><h2 class="sec-title"><small>FACILITY</small>院内紹介</h2></div>
+  <p class="sec-lead">安心してお過ごし<br class="sp">いただける空間</p>
+  <p class="txt">患者さんが落ち着いて診療を受けられるよう、清潔で過ごしやすい院内環境づくりを心がけています。</p>
+  <div class="gal" style="margin-top:26px">
+   <figure><div class="photo"><img src="img/exterior.jpg" alt="外観（イメージ）"><span class="cap">外観</span></div></figure>
+   <figure><div class="photo sage"><img src="img/reception.jpg" alt="受付（イメージ）"><span class="cap">受付</span></div></figure>
+   <figure><div class="photo terra"><img src="img/waiting.jpg" alt="待合室（イメージ）"><span class="cap">待合室</span></div></figure>
+   <figure><div class="photo sky"><img src="img/exam.jpg" alt="診察室（イメージ）"><span class="cap">診察室</span></div></figure>
+   <figure><div class="photo"><img src="img/treatment.jpg" alt="処置室・検査室（イメージ）"><span class="cap">処置室・検査室</span></div></figure>
+  </div>
+  <p class="gal-hint">← 横にスライドしてご覧いただけます →</p>
+  <a class="btn" href="#">院内・設備について<span class="arw">→</span></a>
+ </div>
+</section>
+
+<!-- ================= 11 FAQ ================= -->
+<section class="sec faq" id="faq">
+ <div class="wrap">
+  <div class="sec-head"><span class="sec-no">11</span><h2 class="sec-title"><small>FAQ</small>よくあるご質問</h2></div>
+  <div class="qa">
+   <details open><summary><span class="badge q">Q</span>初めての受診でも予約は必要ですか？<span class="pm">+</span></summary><div class="ans"><span class="badge a">A</span><p>予約なしでも受診いただけます。一部の検査や予防接種は事前予約が必要となる場合があります。</p></div></details>
+   <details><summary><span class="badge q">Q</span>駐車場はありますか？<span class="pm">+</span></summary><div class="ans"><span class="badge a">A</span><p>クリニック専用の駐車場をご用意しています。</p></div></details>
+   <details><summary><span class="badge q">Q</span>健康診断の結果について相談できますか？<span class="pm">+</span></summary><div class="ans"><span class="badge a">A</span><p>はい。異常を指摘された場合やご不安がある場合は、結果表をご持参ください。</p></div></details>
+   <details><summary><span class="badge q">Q</span>他の病院で処方された薬について相談できますか？<span class="pm">+</span></summary><div class="ans"><span class="badge a">A</span><p>お薬手帳など、現在服用しているお薬が分かるものをご持参ください。</p></div></details>
+   <details><summary><span class="badge q">Q</span>発熱がある場合は受診できますか？<span class="pm">+</span></summary><div class="ans"><span class="badge a">A</span><p>ご来院前にお電話でお問い合わせください。</p></div></details>
+  </div>
+  <a class="btn" href="#">よくあるご質問一覧<span class="arw">→</span></a>
+ </div>
+</section>
+
+<!-- ================= 12 ACCESS ================= -->
+<section class="sec access" id="access">
+ <div class="wrap">
+  <div>
+   <div class="sec-head"><span class="sec-no">12</span><h2 class="sec-title"><small>HOURS &amp; ACCESS</small>診療時間・<br class="sp">アクセス</h2></div>
+   <div class="map">
+    <svg viewBox="0 0 400 300" role="img" aria-label="クリニック周辺の仮の地図（実在の場所ではありません）">
+     <rect width="400" height="300" fill="#F4ECDD"/>
+     <rect x="20" y="20" width="110" height="80" fill="#A9BFA6"/><circle cx="60" cy="55" r="18" fill="#2E5B47"/><circle cx="95" cy="70" r="14" fill="#2E5B47"/>
+     <rect x="250" y="190" width="130" height="90" fill="#CFDDD8"/>
+     <rect x="160" y="30" width="60" height="50" fill="#E9A07E"/><rect x="290" y="30" width="80" height="60" fill="#E9A07E"/><rect x="30" y="200" width="90" height="70" fill="#E9A07E"/>
+     <path d="M0 140 H400" stroke="#FBF6EC" stroke-width="26"/><path d="M0 140 H400" stroke="#24221F" stroke-width="1.5" stroke-dasharray="8 8"/>
+     <path d="M235 0 V300" stroke="#FBF6EC" stroke-width="18"/>
+     <path d="M0 255 L400 205" stroke="#24221F" stroke-width="7"/><path d="M0 255 L400 205" stroke="#FBF6EC" stroke-width="3" stroke-dasharray="12 10"/>
+     <rect x="128" y="222" width="70" height="26" rx="3" fill="#24221F" transform="rotate(-7 163 235)"/><text x="163" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="#FBF6EC" transform="rotate(-7 163 235)" font-family="BIZ UDPGothic">〇〇駅</text>
+     <path d="M165 222 C190 190 225 175 262 112" fill="none" stroke="#D35F38" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+     <rect x="250" y="62" width="28" height="22" fill="#2E5B47"/><text x="264" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#FBF6EC" font-family="BIZ UDPGothic">P</text>
+     <g transform="translate(262,104)"><circle r="24" fill="#F0AE2E" stroke="#24221F" stroke-width="2.5"/><path d="M-12 4 A12 12 0 0 1 12 4 Z" fill="#D35F38"/><path d="M-10 9 h20" stroke="#24221F" stroke-width="2.5" stroke-linecap="round"/></g>
+     <rect x="290" y="96" width="98" height="24" fill="#24221F"/><text x="339" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#FBF6EC" font-family="BIZ UDPGothic">ひなた内科</text>
+     <text x="214" y="180" font-size="11" fill="#24221F" font-family="BIZ UDPGothic" transform="rotate(-50 214 180)">徒歩約8分</text>
+    </svg>
+    <span class="temp">仮の地図</span>
+   </div>
+   <table class="tbl" aria-label="診療時間">
+    <thead><tr><th class="time"><span class="sr">時間</span></th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th class="sun">日祝</th></tr></thead>
+    <tbody>
+     <tr><th class="time">9:00<br>〜12:00</th><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td class="off">休</td><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td class="off">休</td></tr>
+     <tr><th class="time">15:00<br>〜18:00</th><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td class="off">休</td><td><svg viewBox="0 0 32 32" aria-label="診療"><use href="#sunIcon"/></svg></td><td class="off">休</td><td class="off">休</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="addr">
+   <h3>ひなた内科クリニック</h3>
+   <dl>
+    <dt>住所</dt><dd>〒000-0000<br>〇〇県〇〇市〇〇町0丁目0-0</dd>
+    <dt>電話</dt><dd><a href="tel:00-0000-0000">00-0000-0000</a></dd>
+    <dt>最寄り駅</dt><dd>〇〇駅より徒歩約8分</dd>
+    <dt>駐車場</dt><dd>専用駐車場あり</dd>
+    <dt>休診日</dt><dd>木曜日・土曜日午後・日曜日・祝日</dd>
+   </dl>
+   <div class="photo"><img src="img/exterior.jpg" alt="クリニック外観（イメージ）"><span class="cap">外観</span></div>
+   <a class="btn" href="#">アクセス詳細を見る<span class="arw">→</span></a>
+  </div>
+ </div>
+</section>
 </main>
+
+<!-- ================= 13 FOOTER ================= -->
+<footer class="ft">
+ <div class="wrap">
+  <div>
+   <a href="#" class="logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#24221F"/><path d="M8 30 A16 16 0 0 1 40 30 Z" fill="#F0AE2E"/><rect x="8" y="30" width="32" height="4" fill="#D35F38"/><path d="M14 38 h20" stroke="#FBF6EC" stroke-width="2.4" stroke-linecap="round"/></svg><span class="logo-txt">ひなた内科クリニック<small>HINATA MEDICAL CLINIC</small></span></a>
+   <p class="ft-info">一般内科・生活習慣病内科・腎臓内科<br>〒000-0000 〇〇県〇〇市〇〇町0丁目0-0<br><a href="tel:00-0000-0000">00-0000-0000</a></p>
+  </div>
+  <div>
+   <p class="ft-hours"><b>9:00〜12:00</b>月・火・水・金・土<br><b>15:00〜18:00</b>月・火・水・金<br><b>休診日</b>木曜日・土曜日午後・日曜日・祝日</p>
+  </div>
+  <ul class="ft-links">
+   <li><a href="#">ホーム</a></li><li><a href="#about">当院について</a></li><li><a href="#services">診療案内</a></li><li><a href="#director">医師紹介</a></li><li><a href="#first">初めての方へ</a></li><li><a href="#facility">院内紹介</a></li><li><a href="#faq">よくあるご質問</a></li><li><a href="#access">アクセス</a></li><li><a href="#">プライバシーポリシー</a></li>
+  </ul>
+ </div>
+ <p class="copy wrap">Copyright © HINATA MEDICAL CLINIC.</p>
+ <div class="ft-mark" aria-hidden="true">HINATA</div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chk" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="3" fill="#F0AE2E" stroke="#24221F" stroke-width="2"/><path d="M7 13.5l4 4 8-9" fill="none" stroke="#24221F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
 
 <!-- shared sun icon -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -375,7 +778,7 @@ img,svg{display:block}
 <nav class="bar" aria-label="クイックメニュー">
   <a class="call" href="tel:00-0000-0000"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>電話する</a>
   <a href="#hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>診療時間</a>
-  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>アクセス</a>
+  <a href="#access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>アクセス</a>
 </nav>
 
 <script>
