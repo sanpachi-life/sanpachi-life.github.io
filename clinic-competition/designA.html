@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ひなた内科クリニック｜HINATA MEDICAL CLINIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #f9faf7;
+      --bg-teal: #175357;
+      --ink-dark: #153335;
+      --ink-light: #f7faf8;
+      --white: #ffffff;
+      --line-hair: #859390;
+      --line-dash: #d6e4e4;
+      --line-footer: #78979b;
+      --fill-sage: #dce8e6;
+      --icon-teal: #1f6468;
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+      --side-margin: 32px;
+      --measure: 1376px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink-dark);
+      background-color: var(--bg-paper);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      border: 0;
+      border-radius: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: calc(var(--measure) + var(--side-margin) * 2);
+      margin-inline: auto;
+      padding-inline: var(--side-margin);
+    }
+
+    /* Bands */
+    .band-paper {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+    }
+
+    .band-teal {
+      background-color: var(--bg-teal);
+      color: var(--ink-light);
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      margin-top: 8px;
+      font-size: 34px;
+      line-height: 40px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    /* Link underline animation */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms var(--ease-soft);
+    }
+
+    .link-underline:hover::after,
+    .link-underline:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Pills */
+    .pill-menu {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-teal);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.3;
+      padding: 9px 16px;
+      border-radius: 30px;
+      border: 0;
+      transition: background-color 200ms ease, transform 120ms ease;
+    }
+
+    .pill-menu:hover,
+    .pill-menu:focus-visible {
+      background-color: var(--ink-dark);
+    }
+
+    .pill-menu:active {
+      transform: translateY(1px);
+    }
+
+    .pill-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-teal);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.3;
+      padding: 9px 16px;
+      border-radius: 30px;
+      transition: background-color 200ms ease, transform 120ms ease;
+    }
+
+    .pill-solid:hover,
+    .pill-solid:focus-visible {
+      background-color: var(--ink-dark);
+    }
+
+    .pill-solid:active {
+      transform: translateY(1px);
+    }
+
+    .pill-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--fill-sage);
+      color: var(--ink-dark);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      padding: 8px 14px;
+      border-radius: 30px;
+      transition: background-color 200ms ease, color 200ms ease, transform 120ms ease;
+    }
+
+    .pill-outline:hover,
+    .pill-outline:focus-visible {
+      background-color: var(--bg-teal);
+      color: var(--white);
+    }
+
+    .band-teal .pill-outline:hover,
+    .band-teal .pill-outline:focus-visible {
+      background-color: var(--white);
+      color: var(--ink-dark);
+    }
+
+    .pill-outline:active {
+      transform: translateY(1px);
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      min-height: 72px;
+      padding-block: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-wordmark {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--ink-dark);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: 0.4px;
+      color: var(--ink-dark);
+    }
+
+    .header-phone {
+      justify-self: center;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Mobile drawer for Menu pill */
+    .menu-drawer {
+      display: none;
+      background-color: var(--bg-teal);
+      color: var(--ink-light);
+      padding: 24px var(--side-margin) 28px;
+      border-bottom: 1px solid rgba(247, 250, 248, 0.2);
+    }
+
+    .menu-drawer.is-open {
+      display: block;
+    }
+
+    .menu-drawer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-drawer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      font-size: 14px;
+    }
+
+    .menu-drawer-tel {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* 01 Hero */
+    .hero {
+      min-height: 723px;
+      padding-top: 164px;
+      padding-bottom: 96px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-size: 64px;
+      line-height: 70px;
+      font-weight: 700;
+      letter-spacing: -1.1px;
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-line-mask {
+      overflow: hidden;
+      display: block;
+      padding-bottom: 4px;
+    }
+
+    .hero-line-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-sun {
+      width: 54px;
+      height: 54px;
+      margin-right: 22px;
+      flex-shrink: 0;
+      color: var(--ink-dark);
+    }
+
+    .hero-sun-ray {
+      stroke: currentColor;
+      stroke-width: 3.2;
+      stroke-linecap: butt;
+      stroke-dasharray: 12;
+      stroke-dashoffset: 0;
+    }
+
+    .hero-intro {
+      margin-top: 26px;
+      max-width: 1220px;
+      font-size: 18px;
+      line-height: 30px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .hero-pills {
+      margin-top: 38px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Hero load animation */
+    .js-animate .hero-line-inner {
+      transform: translateY(105%);
+      opacity: 0;
+      animation: heroLineReveal 700ms var(--ease-soft) forwards;
+    }
+
+    .js-animate .hero-line-mask:nth-child(1) .hero-line-inner {
+      animation-delay: 40ms;
+    }
+
+    .js-animate .hero-line-mask:nth-child(2) .hero-line-inner {
+      animation-delay: 180ms;
+    }
+
+    .js-animate .hero-line-mask:nth-child(3) .hero-line-inner {
+      animation-delay: 320ms;
+    }
+
+    .js-animate .hero-sun-ray {
+      stroke-dashoffset: 12;
+      animation: sunRayDraw 500ms var(--ease-soft) 520ms forwards;
+    }
+
+    .js-animate .hero-intro,
+    .js-animate .hero-pills {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: heroFadeIn 500ms var(--ease-soft) 490ms forwards;
+    }
+
+    @keyframes heroLineReveal {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes sunRayDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes heroFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Split layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Welcome band */
+    .section-welcome {
+      padding-block: 64px;
+      min-height: 720px;
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .welcome-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 656px;
+    }
+
+    .welcome-title {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 700;
+      color: var(--ink-light);
+    }
+
+    .welcome-body {
+      max-width: 460px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .welcome-photo {
+      width: 100%;
+      height: 656px;
+      object-fit: cover;
+    }
+
+    /* 02 Hours */
+    .section-hours {
+      padding-block: 64px;
+    }
+
+    .hours-table {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .hours-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 42% 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-top: 1px;
+    }
+
+    .hours-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .hours-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--line-hair);
+      transform-origin: left center;
+    }
+
+    .hours-cell {
+      padding: 14px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .hours-note {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .hours-tel {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 700;
+    }
+
+    /* Hours scroll reveal */
+    .js-animate .hours-reveal .hours-row::before {
+      transform: scaleX(0);
+      transition: transform 600ms var(--ease-soft);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js-animate .hours-reveal .hours-cell {
+      opacity: 0;
+      transition: opacity 500ms var(--ease-soft);
+      transition-delay: calc(var(--d, 0ms) + 80ms);
+    }
+
+    .js-animate .hours-reveal.is-visible .hours-row::before {
+      transform: scaleX(1);
+    }
+
+    .js-animate .hours-reveal.is-visible .hours-cell {
+      opacity: 1;
+    }
+
+    /* 03 News */
+    .section-news {
+      padding-block: 64px;
+    }
+
+    .news-list {
+      margin-top: 34px;
+    }
+
+    .news-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 24px;
+      border-top: 1px solid var(--line-hair);
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-dark);
+      transition: border-color 200ms ease;
+    }
+
+    .news-row:hover,
+    .news-row:focus-visible {
+      border-top-color: var(--ink-dark);
+    }
+
+    .news-date {
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .news-title {
+      text-align: right;
+      transition: transform 200ms var(--ease-soft);
+    }
+
+    .news-row:hover .news-title,
+    .news-row:focus-visible .news-title {
+      transform: translateX(-6px);
+    }
+
+    .news-action {
+      margin-top: 28px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 04 About */
+    .section-about {
+      padding-block: 64px;
+    }
+
+    .about-statement {
+      margin-top: 34px;
+      max-width: 1150px;
+      font-size: 32px;
+      line-height: 48px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .about-statement p + p {
+      margin-top: 0;
+    }
+
+    .about-action {
+      margin-top: 28px;
+    }
+
+    /* 05 Services */
+    .section-services {
+      padding-block: 60px;
+    }
+
+    .services-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .service-col {
+      padding: 56px 24px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .service-col + .service-col {
+      border-left: 1px solid var(--line-hair);
+    }
+
+    .service-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--icon-teal);
+    }
+
+    .service-title {
+      margin-top: 20px;
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .service-desc {
+      margin-top: 14px;
+      max-width: 310px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-dark);
+    }
+
+    .services-action {
+      margin-top: 36px;
+      text-align: center;
+    }
+
+    /* 06 Symptoms */
+    .section-symptoms {
+      padding-block: 64px;
+    }
+
+    .symptom-lists {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .circle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .circle-list li {
+      position: relative;
+      padding-left: 26px;
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    .circle-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-dark);
+    }
+
+    .symptoms-note {
+      margin-top: 28px;
+      max-width: 520px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .symptoms-photo {
+      width: 100%;
+      height: 637px;
+      object-fit: cover;
+    }
+
+    /* 07 Policy */
+    .section-policy {
+      padding-block: 64px;
+    }
+
+    .policy-list {
+      margin-top: 36px;
+    }
+
+    .policy-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 20px;
+      padding-block: 28px;
+      align-items: start;
+    }
+
+    .policy-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      border-top: 1px dashed var(--line-dash);
+      transform-origin: left center;
+    }
+
+    .policy-num {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-light);
+    }
+
+    .policy-title {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 700;
+      color: var(--ink-light);
+    }
+
+    .policy-body {
+      margin-top: 14px;
+      max-width: 820px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-light);
+    }
+
+    /* Policy scroll reveal */
+    .js-animate .policy-reveal .policy-row::before {
+      transform: scaleX(0);
+      transition: transform 700ms var(--ease-soft);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js-animate .policy-reveal .policy-num,
+    .js-animate .policy-reveal .policy-content {
+      opacity: 0;
+      transition: opacity 600ms var(--ease-soft);
+      transition-delay: calc(var(--d, 0ms) + 120ms);
+    }
+
+    .js-animate .policy-reveal.is-visible .policy-row::before {
+      transform: scaleX(1);
+    }
+
+    .js-animate .policy-reveal.is-visible .policy-num,
+    .js-animate .policy-reveal.is-visible .policy-content {
+      opacity: 1;
+    }
+
+    /* 08 Director */
+    .section-director {
+      padding-block: 64px;
+    }
+
+    .director-greeting {
+      margin-top: 24px;
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .director-body {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .director-name {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .director-action {
+      margin-top: 22px;
+    }
+
+    .director-photo {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* 09 First visit */
+    .section-first-visit {
+      padding-block: 68px;
+    }
+
+    .first-visit-intro {
+      margin-top: 24px;
+      max-width: 680px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .first-visit-cols {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .first-visit-subhead {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .step-num {
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .step-text {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .first-visit-action {
+      margin-top: 36px;
+    }
+
+    /* 10 Facility */
+    .section-facility {
+      padding-block: 64px;
+    }
+
+    .facility-intro {
+      margin-top: 24px;
+      max-width: 680px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .gallery-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .gallery-tile {
+      margin: 0;
+    }
+
+    .gallery-frame {
+      overflow: hidden;
+      height: 258px;
+      background-color: var(--fill-sage);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms var(--ease-soft), filter 250ms ease;
+    }
+
+    .gallery-tile:hover .gallery-img {
+      transform: scale(1.02);
+      filter: brightness(1.04);
+    }
+
+    .gallery-caption {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--ink-dark);
+    }
+
+    /* Facility scroll reveal */
+    .js-animate .facility-reveal .gallery-frame {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 800ms var(--ease-soft);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js-animate .facility-reveal .gallery-img {
+      transform: scale(1.03);
+      transition: transform 800ms var(--ease-soft), filter 250ms ease;
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js-animate .facility-reveal.is-visible .gallery-frame {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .js-animate .facility-reveal.is-visible .gallery-img {
+      transform: scale(1);
+    }
+
+    .js-animate .facility-reveal.is-visible .gallery-tile:hover .gallery-img {
+      transition-delay: 0ms;
+      transition-duration: 250ms;
+      transform: scale(1.02);
+    }
+
+    .facility-action {
+      margin-top: 36px;
+    }
+
+    /* 11 FAQ */
+    .section-faq {
+      padding-block: 64px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .faq-row {
+      border-top: 1px solid var(--line-hair);
+      padding-top: 24px;
+    }
+
+    .faq-q {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 700;
+    }
+
+    .faq-a {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .faq-action {
+      margin-top: 28px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 12 Access */
+    .section-access {
+      padding-top: 96px;
+      padding-bottom: 64px;
+    }
+
+    .access-hours {
+      margin-top: 28px;
+    }
+
+    .band-teal .hours-row::before {
+      background-color: rgba(247, 250, 248, 0.45);
+    }
+
+    .access-note {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .access-clinic-name {
+      font-size: 34px;
+      line-height: 40px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .access-address {
+      margin-top: 22px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .access-map {
+      margin-top: 28px;
+      height: 358px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .access-map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .js-animate .access-reveal .access-map-grid {
+      opacity: 0;
+      transition: opacity 600ms var(--ease-soft);
+    }
+
+    .js-animate .access-reveal.is-visible .access-map-grid {
+      opacity: 1;
+    }
+
+    .access-map-label {
+      position: relative;
+      z-index: 1;
+      font-size: 14px;
+      color: var(--ink-light);
+    }
+
+    .access-action {
+      margin-top: 34px;
+    }
+
+    /* 13 Footer */
+    .site-footer {
+      padding-top: 126px;
+      padding-bottom: 48px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand .brand-wordmark,
+    .footer-brand .brand-sub {
+      color: var(--ink-light);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .footer-info {
+      font-size: 14px;
+      line-height: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-legal-wrap {
+      margin-top: 38px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--line-footer);
+    }
+
+    .footer-legal {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--ink-light);
+    }
+
+    /* Responsive: 800px and below */
+    @media (max-width: 800px) {
+      :root {
+        --side-margin: 20px;
+      }
+
+      .site-header {
+        min-height: auto;
+        padding-block: 14px;
+      }
+
+      .header-inner {
+        grid-template-columns: 1fr auto;
+        row-gap: 12px;
+      }
+
+      .brand-wordmark {
+        font-size: 22px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+      }
+
+      .header-phone {
+        display: none;
+      }
+
+      .header-right {
+        display: contents;
+      }
+
+      .site-nav {
+        grid-column: 1 / -1;
+        order: 3;
+        font-size: 12px;
+        gap: 10px;
+        flex-wrap: wrap;
+        overflow: visible;
+      }
+
+      .pill-menu {
+        order: 2;
+        padding: 7px 13px;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 96px;
+        padding-bottom: 72px;
+      }
+
+      .hero-headline {
+        font-size: 40px;
+        line-height: 46px;
+        gap: 10px;
+      }
+
+      .hero-sun {
+        width: 36px;
+        height: 36px;
+        margin-right: 12px;
+      }
+
+      .hero-intro {
+        font-size: 15px;
+        line-height: 26px;
+      }
+
+      .section-heading,
+      .access-clinic-name {
+        font-size: 28px;
+        line-height: 34px;
+      }
+
+      .about-statement {
+        font-size: 23px;
+        line-height: 36px;
+      }
+
+      .director-greeting {
+        font-size: 24px;
+        line-height: 32px;
+      }
+
+      .policy-num,
+      .policy-title {
+        font-size: 23px;
+        line-height: 30px;
+      }
+
+      .split-grid,
+      .welcome-grid,
+      .first-visit-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-left {
+        min-height: auto;
+        gap: 32px;
+      }
+
+      .welcome-photo,
+      .symptoms-photo {
+        height: 420px;
+      }
+
+      .director-photo {
+        height: 320px;
+      }
+
+      .hours-table {
+        max-width: 100%;
+      }
+
+      .hours-row {
+        grid-template-columns: 28% 1fr 1fr;
+      }
+
+      .hours-cell {
+        font-size: 13px;
+        line-height: 20px;
+        padding: 10px 6px;
+      }
+
+      .news-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .news-title {
+        text-align: left;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-col {
+        padding: 36px 0;
+      }
+
+      .service-col + .service-col {
+        border-left: 0;
+        border-top: 1px solid var(--line-hair);
+      }
+
+      .symptom-lists {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .policy-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .gallery-frame {
+        height: 170px;
+      }
+
+      .access-map {
+        height: 260px;
+      }
+
+      .site-footer {
+        padding-top: 72px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .js-animate .hero-line-inner,
+      .js-animate .hero-sun-ray,
+      .js-animate .hero-intro,
+      .js-animate .hero-pills,
+      .js-animate .hours-reveal .hours-row::before,
+      .js-animate .hours-reveal .hours-cell,
+      .js-animate .policy-reveal .policy-row::before,
+      .js-animate .policy-reveal .policy-num,
+      .js-animate .policy-reveal .policy-content,
+      .js-animate .facility-reveal .gallery-frame,
+      .js-animate .facility-reveal .gallery-img,
+      .js-animate .access-reveal .access-map-grid {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+
+      .pill-outline,
+      .pill-solid,
+      .pill-menu,
+      .link-underline::after {
+        transition-duration: 150ms;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="ひなた内科クリニック ホーム">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="14" fill="#153335"/>
+          <path d="M7.5 13.5L14 8L20.5 13.5V20H7.5V13.5Z" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+          <line x1="14" y1="12" x2="14" y2="17.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="11.25" y1="14.75" x2="16.75" y2="14.75" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-wordmark">HINATA</span>
+          <span class="brand-sub">MEDICAL CLINIC</span>
+        </span>
+      </a>
+
+      <a href="tel:00-0000-0000" class="header-phone link-underline">00-0000-0000</a>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="メインナビゲーション">
+          <a href="#top" class="link-underline">ホーム</a>
+          <a href="#about" class="link-underline">当院について</a>
+          <a href="#services" class="link-underline">診療案内</a>
+          <a href="#director" class="link-underline">医師紹介</a>
+          <a href="#first-visit" class="link-underline">初めての方へ</a>
+          <a href="#faq" class="link-underline">よくあるご質問</a>
+          <a href="#access" class="link-underline">診療時間・アクセス</a>
+        </nav>
+        <button type="button" class="pill-menu" id="menuToggle" aria-expanded="false" aria-controls="menuDrawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Menu Drawer -->
+  <div class="menu-drawer" id="menuDrawer" aria-hidden="true">
+    <div class="container menu-drawer-grid">
+      <div class="menu-drawer-links">
+        <a href="#hours" class="link-underline">診療時間・休診日</a>
+        <a href="#news" class="link-underline">お知らせ</a>
+        <a href="#about" class="link-underline">当院について</a>
+        <a href="#services" class="link-underline">診療案内</a>
+        <a href="#symptoms" class="link-underline">こんな症状でお悩みの方</a>
+        <a href="#policy" class="link-underline">当院が大切にしていること</a>
+        <a href="#director" class="link-underline">院長紹介</a>
+        <a href="#first-visit" class="link-underline">初めての方へ</a>
+        <a href="#facility" class="link-underline">院内紹介</a>
+        <a href="#faq" class="link-underline">よくあるご質問</a>
+        <a href="#access" class="link-underline">アクセス</a>
+      </div>
+      <a href="tel:00-0000-0000" class="menu-drawer-tel link-underline">お問い合わせ：00-0000-0000</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 01 Hero -->
+    <section class="band-paper hero">
+      <div class="container">
+        <h1 class="hero-headline">
+          <span class="hero-line-mask"><span class="hero-line-inner">いつもの暮らしに、</span></span>
+          <span class="hero-line-mask">
+            <span class="hero-line-inner">
+              <svg class="hero-sun" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+                <circle cx="27" cy="27" r="12" fill="currentColor"/>
+                <line class="hero-sun-ray" x1="27" y1="11" x2="27" y2="3"/>
+                <line class="hero-sun-ray" x1="27" y1="43" x2="27" y2="51"/>
+                <line class="hero-sun-ray" x1="11" y1="27" x2="3" y2="27"/>
+                <line class="hero-sun-ray" x1="43" y1="27" x2="51" y2="27"/>
+                <line class="hero-sun-ray" x1="15.7" y1="15.7" x2="10" y2="10"/>
+                <line class="hero-sun-ray" x1="38.3" y1="38.3" x2="44" y2="44"/>
+                <line class="hero-sun-ray" x1="38.3" y1="15.7" x2="44" y2="10"/>
+                <line class="hero-sun-ray" x1="15.7" y1="38.3" x2="10" y2="44"/>
+              </svg>
+              <span>身近な</span>
+            </span>
+          </span>
+          <span class="hero-line-mask"><span class="hero-line-inner">安心を。</span></span>
+        </h1>
+
+        <p class="hero-intro">
+          あなたの健康に寄り添う、地域のかかりつけ医。<br>
+          日々の体調のお悩みから生活習慣病の管理まで。一人ひとりのお話に耳を傾け、分かりやすく丁寧な診療を心がけています。どんな小さなことでも、お気軽にご相談ください。
+        </p>
+
+        <div class="hero-pills">
+          <a href="#services" class="pill-outline">診療案内を見る</a>
+          <a href="#first-visit" class="pill-outline">初めて受診される方へ</a>
+          <a href="#access" class="pill-outline">診療時間・アクセス</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome Band -->
+    <section class="band-teal section-welcome">
+      <div class="container welcome-grid">
+        <div class="welcome-left">
+          <div>
+            <p class="eyebrow">WELCOME</p>
+            <h2 class="welcome-title">こんにちは。<br>ひなた内科クリニックです。</h2>
+          </div>
+          <p class="welcome-body">
+            地域のみなさまの健康を支えるかかりつけ医として、丁寧な診察と分かりやすい説明を心がけています。体調のご相談や生活習慣病の管理など、お気軽にご利用ください。
+          </p>
+        </div>
+        <div>
+          <img
+            src="https://images.tryjuice.ai/assets/gen__Q-ZJDacsmzUy3iGcx-r4yBA/0.jpg"
+            alt="明るい院内の木製デスクで穏やかに微笑みながら語りかける白髪の日本人男性医師"
+            class="welcome-photo"
+            data-img="0"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Opening Hours -->
+    <section class="band-paper section-hours" id="hours">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">OPENING HOURS</p>
+          <h2 class="section-heading">診療時間・休診日</h2>
+        </div>
+
+        <div class="hours-reveal" data-reveal="hours">
+          <div class="hours-table" role="table" aria-label="診療時間表">
+            <div class="hours-row" role="row" style="--d: 0ms;">
+              <div class="hours-cell" role="rowheader">月</div>
+              <div class="hours-cell" role="cell">9:00〜12:00</div>
+              <div class="hours-cell" role="cell">15:00〜18:00</div>
+            </div>
+            <div class="hours-row" role="row" style="--d: 60ms;">
+              <div class="hours-cell" role="rowheader">火</div>
+              <div class="hours-cell" role="cell">9:00〜12:00</div>
+              <div class="hours-cell" role="cell">15:00〜18:00</div>
+            </div>
+            <div class="hours-row" role="row" style="--d: 120ms;">
+              <div class="hours-cell" role="rowheader">水</div>
+              <div class="hours-cell" role="cell">9:00〜12:00</div>
+              <div class="hours-cell" role="cell">15:00〜18:00</div>
+            </div>
+            <div class="hours-row" role="row" style="--d: 180ms;">
+              <div class="hours-cell" role="rowheader">木</div>
+              <div class="hours-cell" role="cell">休診日</div>
+              <div class="hours-cell" role="cell">休診日</div>
+            </div>
+            <div class="hours-row" role="row" style="--d: 240ms;">
+              <div class="hours-cell" role="rowheader">金</div>
+              <div class="hours-cell" role="cell">9:00〜12:00</div>
+              <div class="hours-cell" role="cell">15:00〜18:00</div>
+            </div>
+            <div class="hours-row" role="row" style="--d: 300ms;">
+              <div class="hours-cell" role="rowheader">土</div>
+              <div class="hours-cell" role="cell">9:00〜12:00</div>
+              <div class="hours-cell" role="cell">休診日</div>
+            </div>
+            <div class="hours-row" role="row" style="--d: 360ms;">
+              <div class="hours-cell" role="rowheader">日</div>
+              <div class="hours-cell" role="cell">休診日</div>
+              <div class="hours-cell" role="cell">休診日</div>
+            </div>
+            <div class="hours-row" role="row" style="--d: 420ms;">
+              <div class="hours-cell" role="rowheader">祝</div>
+              <div class="hours-cell" role="cell">休診日</div>
+              <div class="hours-cell" role="cell">休診日</div>
+            </div>
+          </div>
+
+          <p class="hours-note">
+            休診日：木曜日・土曜日午後・日曜日・祝日<br>
+            診療時間が変更になる場合がございます。ご来院前にお知らせをご確認ください。
+          </p>
+          <p class="hours-tel">
+            お問い合わせ：<a href="tel:00-0000-0000" class="link-underline">00-0000-0000</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 News -->
+    <section class="band-paper section-news" id="news">
+      <div class="container">
+        <p class="eyebrow">NEWS</p>
+        <h2 class="section-heading">お知らせ</h2>
+
+        <div class="news-list">
+          <a href="#news" class="news-row">
+            <time class="news-date">20XX.XX.XX</time>
+            <span class="news-title">年末年始の休診について</span>
+          </a>
+          <a href="#news" class="news-row">
+            <time class="news-date">20XX.XX.XX</time>
+            <span class="news-title">インフルエンザ予防接種のご案内</span>
+          </a>
+          <a href="#news" class="news-row">
+            <time class="news-date">20XX.XX.XX</time>
+            <span class="news-title">診療時間変更のお知らせ</span>
+          </a>
+          <a href="#news" class="news-row">
+            <time class="news-date">20XX.XX.XX</time>
+            <span class="news-title">新医師が着任しました</span>
+          </a>
+        </div>
+
+        <div class="news-action">
+          <a href="#news" class="pill-solid">お知らせ一覧を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 About -->
+    <section class="band-paper section-about" id="about">
+      <div class="container">
+        <p class="eyebrow">ABOUT US</p>
+        <h2 class="section-heading">当院について</h2>
+
+        <div class="about-statement">
+          <p>地域の皆様が、気軽に相談できるクリニックへ。</p>
+          <p>私たちは、地域にお住まいの皆様が安心して毎日を過ごせるよう、身近な医療機関として健康をサポートしています。</p>
+          <p>急な体調不良はもちろん、生活習慣病の治療や健康診断後のご相談など、幅広い健康のお悩みに対応しています。</p>
+          <p>患者さんとの対話を大切にし、それぞれの生活環境やお気持ちに配慮した診療を心がけています。</p>
+        </div>
+
+        <div class="about-action">
+          <a href="#policy" class="pill-outline">当院について詳しく見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Medical Services -->
+    <section class="band-paper section-services" id="services">
+      <div class="container">
+        <p class="eyebrow">MEDICAL SERVICES</p>
+        <h2 class="section-heading">診療案内</h2>
+
+        <div class="services-grid">
+          <div class="service-col">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 3v6a5 5 0 0 0 10 0V3"/>
+              <path d="M10 14v3a4 4 0 0 0 8 0v-3"/>
+              <circle cx="18" cy="12" r="2"/>
+            </svg>
+            <h3 class="service-title">一般内科</h3>
+            <p class="service-desc">発熱、咳、喉の痛み、頭痛、腹痛、めまいなど、日常生活の中で起こるさまざまな体調不良について診療を行います。</p>
+          </div>
+
+          <div class="service-col">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19.5 12.57L12 20l-7.5-7.43A5 5 0 0 1 12 6.01a5 5 0 0 1 7.5 6.56z"/>
+              <polyline points="7.5 12 10 12 11.2 9.5 12.8 14.5 14 12 16.5 12"/>
+            </svg>
+            <h3 class="service-title">生活習慣病</h3>
+            <p class="service-desc">高血圧、糖尿病、脂質異常症などの診療を行い、患者さんの生活に合わせた継続的な健康管理をサポートします。</p>
+          </div>
+
+          <div class="service-col">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="8.5 12.5 11 15 16 9.5"/>
+            </svg>
+            <h3 class="service-title">腎臓内科</h3>
+            <p class="service-desc">腎機能の低下、尿たんぱく、血尿、むくみなど、腎臓に関する症状や検査結果についてご相談いただけます。</p>
+          </div>
+        </div>
+
+        <div class="services-action">
+          <a href="#symptoms" class="pill-outline">診療案内を詳しく見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Symptoms -->
+    <section class="band-paper section-symptoms" id="symptoms">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">SYMPTOMS</p>
+          <h2 class="section-heading">こんな症状でお悩みではありませんか？</h2>
+
+          <div class="symptom-lists">
+            <ul class="circle-list">
+              <li>咳や喉の痛みが続いている</li>
+              <li>頭痛やめまいがある</li>
+              <li>疲れやすく、体がだるい</li>
+              <li>血圧や血糖値が気になる</li>
+            </ul>
+            <ul class="circle-list">
+              <li>足や顔のむくみが気になる</li>
+              <li>健康診断で異常を指摘された</li>
+              <li>尿検査の結果が気になる</li>
+              <li>どの診療科を受診すればよいか分からない</li>
+            </ul>
+          </div>
+
+          <p class="symptoms-note">気になる症状や健康上のお悩みがございましたら、お気軽にご相談ください。</p>
+        </div>
+
+        <div>
+          <img
+            src="https://images.tryjuice.ai/assets/gen__Q-ZJDacsmzUy3iGcx-r4yBA/1.jpg"
+            alt="穏やかな光の中でテーブル越しに歩み寄る二つの手"
+            class="symptoms-photo"
+            data-img="1"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Policy -->
+    <section class="band-teal section-policy" id="policy">
+      <div class="container">
+        <p class="eyebrow">OUR POLICY</p>
+        <h2 class="section-heading">当院が大切にしていること</h2>
+
+        <div class="policy-list policy-reveal" data-reveal="policy">
+          <div class="policy-row" style="--d: 0ms;">
+            <div class="policy-num">01</div>
+            <div class="policy-content">
+              <h3 class="policy-title">身近なかかりつけ医として</h3>
+              <p class="policy-body">日常的な体調不良から慢性疾患の管理まで、地域の皆様が安心して相談できる医療機関を目指しています。</p>
+            </div>
+          </div>
+
+          <div class="policy-row" style="--d: 120ms;">
+            <div class="policy-num">02</div>
+            <div class="policy-content">
+              <h3 class="policy-title">患者さんとの対話を重視</h3>
+              <p class="policy-body">患者さんのお話を丁寧に伺い、症状や検査結果、治療方針について、できる限り分かりやすくご説明します。</p>
+            </div>
+          </div>
+
+          <div class="policy-row" style="--d: 240ms;">
+            <div class="policy-num">03</div>
+            <div class="policy-content">
+              <h3 class="policy-title">一人ひとりに合わせた診療</h3>
+              <p class="policy-body">年齢や生活習慣、これまでの病歴などを考慮し、患者さんそれぞれの状況に合わせた診療を心がけています。</p>
+            </div>
+          </div>
+
+          <div class="policy-row" style="--d: 360ms;">
+            <div class="policy-num">04</div>
+            <div class="policy-content">
+              <h3 class="policy-title">地域の医療機関との連携</h3>
+              <p class="policy-body">より専門的な検査や治療が必要な場合には、適切な医療機関をご紹介し、患者さんが必要な医療を受けられるよう努めます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Director -->
+    <section class="band-paper section-director" id="director">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">DOCTOR</p>
+          <h2 class="section-heading">院長紹介</h2>
+          <p class="director-greeting">安心して相談できる、身近な存在でありたい。</p>
+
+          <div class="director-body">
+            <p>はじめまして。当院では、患者さんが抱えている症状だけでなく、その背景にある生活環境や不安にも目を向けた診療を大切にしています。</p>
+            <p>健康について気になることがあっても、病院に行くべきか迷ってしまうことがあるかもしれません。そんなときに気軽に相談できる場所でありたいと考えています。</p>
+            <p>地域の皆様の健康を支える医師として、一人ひとりに誠実に向き合ってまいります。</p>
+          </div>
+
+          <p class="director-name">ひなた内科クリニック 院長 〇〇 〇〇</p>
+
+          <div class="director-action">
+            <a href="#director" class="pill-outline">院長紹介・プロフィールを見る</a>
+          </div>
+        </div>
+
+        <div>
+          <img
+            src="https://images.tryjuice.ai/assets/gen__Q-ZJDacsmzUy3iGcx-r4yBA/2.jpg"
+            alt="白衣を着て穏やかに微笑むひなた内科クリニックの院長"
+            class="director-photo"
+            data-img="2"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 First Visit -->
+    <section class="band-paper section-first-visit" id="first-visit">
+      <div class="container">
+        <p class="eyebrow">FIRST VISIT</p>
+        <h2 class="section-heading">初めて受診される方へ</h2>
+        <p class="first-visit-intro">初めてご来院される方にも、安心して受診いただけるよう、受付から診察までの流れをご案内します。</p>
+
+        <div class="first-visit-cols">
+          <div>
+            <h3 class="first-visit-subhead">受診時にお持ちいただくもの</h3>
+            <ul class="circle-list">
+              <li>マイナ保険証または資格確認書など</li>
+              <li>お薬手帳</li>
+              <li>各種医療証（お持ちの方）</li>
+              <li>紹介状（お持ちの方）</li>
+              <li>健康診断や検査の結果（お持ちの方）</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="first-visit-subhead">受診の流れ</h3>
+            <ol class="steps-list">
+              <li class="step-item">
+                <span class="step-num">STEP 01</span>
+                <span class="step-text">ご来院・受付</span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">STEP 02</span>
+                <span class="step-text">問診票の記入</span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">STEP 03</span>
+                <span class="step-text">診察・必要に応じた検査</span>
+              </li>
+              <li class="step-item">
+                <span class="step-num">STEP 04</span>
+                <span class="step-text">お会計・次回受診のご案内</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="first-visit-action">
+          <a href="#access" class="pill-outline">初めての方へのご案内</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Facility -->
+    <section class="band-paper section-facility" id="facility">
+      <div class="container">
+        <p class="eyebrow">FACILITY</p>
+        <h2 class="section-heading">院内紹介</h2>
+        <p class="facility-intro">患者さんが落ち着いて診療を受けられるよう、清潔で過ごしやすい院内環境づくりを心がけています。</p>
+
+        <div class="gallery-grid facility-reveal" data-reveal="facility">
+          <figure class="gallery-tile" style="--d: 0ms;">
+            <div class="gallery-frame">
+              <img
+                src="https://images.tryjuice.ai/assets/gen__Q-ZJDacsmzUy3iGcx-r4yBA/3.jpg"
+                alt="青空の下の白い外観とガラス扉のひなた内科クリニック入口"
+                class="gallery-img"
+                data-img="3"
+              >
+            </div>
+            <figcaption class="gallery-caption">外観</figcaption>
+          </figure>
+
+          <figure class="gallery-tile" style="--d: 90ms;">
+            <div class="gallery-frame">
+              <img
+                src="https://images.tryjuice.ai/assets/gen__Q-ZJDacsmzUy3iGcx-r4yBA/4.jpg"
+                alt="柔らかな自然光が入る明るい受付カウンター"
+                class="gallery-img"
+                data-img="4"
+              >
+            </div>
+            <figcaption class="gallery-caption">受付</figcaption>
+          </figure>
+
+          <figure class="gallery-tile" style="--d: 180ms;">
+            <div class="gallery-frame">
+              <img
+                src="https://images.tryjuice.ai/assets/gen__Q-ZJDacsmzUy3iGcx-r4yBA/5.jpg"
+                alt="木製の椅子と観葉植物を配した落ち着いた待合室"
+                class="gallery-img"
+                data-img="5"
+              >
+            </div>
+            <figcaption class="gallery-caption">待合室</figcaption>
+          </figure>
+
+          <figure class="gallery-tile" style="--d: 270ms;">
+            <div class="gallery-frame">
+              <img
+                src="https://images.tryjuice.ai/assets/gen__Q-ZJDacsmzUy3iGcx-r4yBA/6.jpg"
+                alt="清潔で整った診察室"
+                class="gallery-img"
+                data-img="6"
+              >
+            </div>
+            <figcaption class="gallery-caption">診察室</figcaption>
+          </figure>
+        </div>
+
+        <div class="facility-action">
+          <a href="#facility" class="pill-outline">院内・設備について</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 FAQ -->
+    <section class="band-paper section-faq" id="faq">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-heading">よくあるご質問</h2>
+        </div>
+
+        <div>
+          <div class="faq-list">
+            <div class="faq-row">
+              <p class="faq-q">Q．初めての受診でも予約は必要ですか？</p>
+              <p class="faq-a">A．予約なしでも受診いただけます。一部の検査や予防接種は事前予約が必要となる場合があります。</p>
+            </div>
+
+            <div class="faq-row">
+              <p class="faq-q">Q．駐車場はありますか？</p>
+              <p class="faq-a">A．クリニック専用の駐車場をご用意しています。</p>
+            </div>
+
+            <div class="faq-row">
+              <p class="faq-q">Q．健康診断の結果について相談できますか？</p>
+              <p class="faq-a">A．はい。異常を指摘された場合やご不安がある場合は、結果表をご持参ください。</p>
+            </div>
+
+            <div class="faq-row">
+              <p class="faq-q">Q．他の病院で処方された薬について相談できますか？</p>
+              <p class="faq-a">A．お薬手帳など、現在服用しているお薬が分かるものをご持参ください。</p>
+            </div>
+
+            <div class="faq-row">
+              <p class="faq-q">Q．発熱がある場合は受診できますか？</p>
+              <p class="faq-a">A．ご来院前にお電話でお問い合わせください。</p>
+            </div>
+          </div>
+
+          <div class="faq-action">
+            <a href="#faq" class="pill-outline">よくあるご質問一覧</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Access -->
+    <section class="band-teal section-access access-reveal" id="access" data-reveal="access">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">ACCESS</p>
+          <h2 class="section-heading">診療時間・アクセス</h2>
+
+          <div class="access-hours">
+            <div class="hours-table" role="table" aria-label="診療時間表">
+              <div class="hours-row" role="row">
+                <div class="hours-cell" role="rowheader">月</div>
+                <div class="hours-cell" role="cell">9:00〜12:00</div>
+                <div class="hours-cell" role="cell">15:00〜18:00</div>
+              </div>
+              <div class="hours-row" role="row">
+                <div class="hours-cell" role="rowheader">火</div>
+                <div class="hours-cell" role="cell">9:00〜12:00</div>
+                <div class="hours-cell" role="cell">15:00〜18:00</div>
+              </div>
+              <div class="hours-row" role="row">
+                <div class="hours-cell" role="rowheader">水</div>
+                <div class="hours-cell" role="cell">9:00〜12:00</div>
+                <div class="hours-cell" role="cell">15:00〜18:00</div>
+              </div>
+              <div class="hours-row" role="row">
+                <div class="hours-cell" role="rowheader">木</div>
+                <div class="hours-cell" role="cell">休診日</div>
+                <div class="hours-cell" role="cell">休診日</div>
+              </div>
+              <div class="hours-row" role="row">
+                <div class="hours-cell" role="rowheader">金</div>
+                <div class="hours-cell" role="cell">9:00〜12:00</div>
+                <div class="hours-cell" role="cell">15:00〜18:00</div>
+              </div>
+              <div class="hours-row" role="row">
+                <div class="hours-cell" role="rowheader">土</div>
+                <div class="hours-cell" role="cell">9:00〜12:00</div>
+                <div class="hours-cell" role="cell">休診日</div>
+              </div>
+              <div class="hours-row" role="row">
+                <div class="hours-cell" role="rowheader">日</div>
+                <div class="hours-cell" role="cell">休診日</div>
+                <div class="hours-cell" role="cell">休診日</div>
+              </div>
+              <div class="hours-row" role="row">
+                <div class="hours-cell" role="rowheader">祝</div>
+                <div class="hours-cell" role="cell">休診日</div>
+                <div class="hours-cell" role="cell">休診日</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="access-note">
+            休診日：木曜日・土曜日午後・日曜日・祝日<br>
+            診療時間が変更になる場合がございます。
+          </p>
+          <p class="hours-tel">
+            お問い合わせ：<a href="tel:00-0000-0000" class="link-underline">00-0000-0000</a>
+          </p>
+        </div>
+
+        <div>
+          <h3 class="access-clinic-name">ひなた内科クリニック</h3>
+          <p class="access-address">
+            〒000-0000 〇〇県〇〇市〇〇町0丁目0-0<br>
+            最寄り駅：〇〇駅より徒歩約8分　専用駐車場あり
+          </p>
+
+          <div class="access-map" role="img" aria-label="ひなた内科クリニック周辺地図（仮）">
+            <div class="access-map-grid" aria-hidden="true"></div>
+            <span class="access-map-label">地図</span>
+          </div>
+
+          <div class="access-action">
+            <a href="#access" class="pill-outline">アクセス詳細を見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13 Footer -->
+  <footer class="band-teal site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a href="#top" class="footer-brand" aria-label="ひなた内科クリニック ホーム">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="5.5" r="2.2" fill="#f7faf8"/>
+            <path d="M5.5 14.5L14 8.5L22.5 14.5V23H5.5V14.5Z" stroke="#f7faf8" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="14" y1="13" x2="14" y2="19.5" stroke="#f7faf8" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="10.75" y1="16.25" x2="17.25" y2="16.25" stroke="#f7faf8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-wordmark">HINATA</span>
+            <span class="brand-sub">MEDICAL CLINIC</span>
+          </span>
+        </a>
+
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="#top" class="link-underline">ホーム</a>
+          <a href="#about" class="link-underline">当院について</a>
+          <a href="#services" class="link-underline">診療案内</a>
+          <a href="#director" class="link-underline">医師紹介</a>
+          <a href="#first-visit" class="link-underline">初めての方へ</a>
+          <a href="#facility" class="link-underline">院内紹介</a>
+          <a href="#faq" class="link-underline">よくあるご質問</a>
+          <a href="#access" class="link-underline">アクセス</a>
+          <a href="#top" class="link-underline">プライバシーポリシー</a>
+        </nav>
+
+        <div class="footer-info">
+          <p>〒000-0000 〇〇県〇〇市〇〇町0丁目0-0</p>
+          <p>電話：<a href="tel:00-0000-0000" class="link-underline">00-0000-0000</a></p>
+          <p>診療時間：9:00〜12:00 / 15:00〜18:00</p>
+          <p>休診日：木・土午後・日・祝</p>
+        </div>
+      </div>
+
+      <div class="footer-legal-wrap">
+        <p class="footer-legal">Copyright © HINATA MEDICAL CLINIC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced) {
+          document.documentElement.classList.add('js-animate');
+        }
+
+        // Menu drawer toggle
+        var menuToggle = document.getElementById('menuToggle');
+        var menuDrawer = document.getElementById('menuDrawer');
+        if (menuToggle && menuDrawer) {
+          menuToggle.addEventListener('click', function () {
+            var isOpen = menuDrawer.classList.toggle('is-open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuDrawer.setAttribute('aria-hidden', String(!isOpen));
+          });
+
+          menuDrawer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              menuDrawer.classList.remove('is-open');
+              menuToggle.setAttribute('aria-expanded', 'false');
+              menuDrawer.setAttribute('aria-hidden', 'true');
+            });
+          });
+        }
+
+        // Scroll reveals
+        var revealNodes = document.querySelectorAll('[data-reveal]');
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+          revealNodes.forEach(function (node) {
+            var threshold = node.getAttribute('data-reveal') === 'access' ? 0.5 : 0.15;
+            var observer = new IntersectionObserver(function (entries, obs) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            }, { threshold: threshold });
+            observer.observe(node);
+          });
+        } else {
+          revealNodes.forEach(function (node) {
+            node.classList.add('is-visible');
+          });
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-animate');
+      }
+    })();
+  </script>
+</body>
+</html>

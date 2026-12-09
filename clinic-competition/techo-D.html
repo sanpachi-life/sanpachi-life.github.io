@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HINATA MEDICAL CLINIC — Hinata Internal Medicine Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=STIX+Two+Text:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fcf8ee;
+      --ink: #302b22;
+      --accent: #cf7459;
+      --accent-hover: #cd795d;
+      --line-chapter: #6f6a60;
+      --line-rule: #8a857a;
+      --muted: #8a857a;
+      --img-bg: #e8e4da;
+      --portrait-bg: #e4ded2;
+      --font-serif: 'STIX Two Text', Georgia, serif;
+      --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --margin-x: 3.8%;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 29px;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      padding-left: var(--margin-x);
+      padding-right: var(--margin-x);
+    }
+
+    /* Pill buttons */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 28px;
+      border-radius: 30px;
+      border: 1px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      background: transparent;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .pill:hover,
+    .pill:focus-visible {
+      background-color: var(--ink);
+      color: var(--bg);
+      outline: none;
+    }
+
+    .pill--filled {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .pill--filled:hover,
+    .pill--filled:focus-visible {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--bg);
+    }
+
+    /* Chapter header */
+    .chapter-head {
+      padding-top: 110px;
+    }
+
+    .chapter-label {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .chapter-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--line-chapter);
+      border: none;
+    }
+
+    /* Text links */
+    .text-link {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 23px;
+      color: var(--ink);
+      transition: color 180ms ease;
+    }
+
+    .text-link:hover,
+    .text-link:focus-visible {
+      color: var(--accent-hover);
+      outline: none;
+    }
+
+    .text-link--accent {
+      color: var(--accent-hover);
+    }
+
+    .text-link--accent:hover {
+      color: var(--ink);
+    }
+
+    /* Header */
+    .site-header {
+      height: 117px;
+      padding-top: 28px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+    }
+
+    .wordmark {
+      display: inline-block;
+    }
+
+    .wordmark-main {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+
+    .wordmark-sub {
+      display: block;
+      margin-top: 5px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      line-height: 12px;
+      font-weight: 400;
+      letter-spacing: 2.4px;
+      color: var(--ink);
+    }
+
+    .phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 20px 0 7px;
+      border-radius: 30px;
+      border: 1px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .phone-pill__disc {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .phone-pill:hover {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .phone-pill:hover .phone-pill__disc {
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 10px;
+    }
+
+    .header-nav a {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 23px;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+
+    .header-nav a.is-active {
+      color: var(--accent);
+    }
+
+    .header-nav a:hover {
+      color: var(--accent-hover);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: flex-start;
+      gap: 25px;
+    }
+
+    .header-info {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .header-info p + p {
+      margin-top: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .mobile-menu-panel {
+      display: none;
+      border-top: 1px solid var(--line-chapter);
+      border-bottom: 1px solid var(--line-chapter);
+      padding: 24px var(--margin-x);
+      background-color: var(--bg);
+    }
+
+    .mobile-menu-panel.is-open {
+      display: block;
+    }
+
+    .mobile-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+    }
+
+    .mobile-menu-grid a {
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink);
+    }
+
+    .mobile-menu-grid a.is-active {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 135px;
+      min-height: 1050px;
+      position: relative;
+    }
+
+    .hero .chapter-head {
+      padding-top: 0;
+    }
+
+    .hero-body {
+      position: relative;
+      padding-top: 55px;
+    }
+
+    .hero-sunflower {
+      position: absolute;
+      right: 12%;
+      top: 65px;
+      width: 400px;
+      height: 850px;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-headline {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-size: 78px;
+      line-height: 80px;
+      font-weight: 400;
+      letter-spacing: -2.7px;
+      color: var(--ink);
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .hero-line--2 {
+      padding-left: 360px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-line--3 {
+      padding-left: 80px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .geo-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      vertical-align: middle;
+    }
+
+    .hero-lead {
+      position: relative;
+      z-index: 2;
+      margin-top: 40px;
+      max-width: 540px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 29px;
+      color: var(--ink);
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 2;
+      margin-top: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Opening hours row */
+    .hours-row {
+      position: relative;
+      z-index: 2;
+      margin-top: 130px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .hours-row__item {
+      padding: 25px 20px 20px 20px;
+      border-bottom: 1px solid var(--line-rule);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hours-row__left {
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+    }
+
+    .hours-row__num {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .hours-row__name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 34px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .hours-row__time {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* About */
+    .about-grid {
+      padding-top: 60px;
+      display: grid;
+      grid-template-columns: 35% 42% 23%;
+      align-items: start;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 62px;
+      line-height: 68px;
+      font-weight: 400;
+      letter-spacing: -1.9px;
+      color: var(--ink);
+    }
+
+    .about-col-left .section-heading {
+      max-width: 430px;
+    }
+
+    .about-text {
+      margin-top: 35px;
+      font-size: 16px;
+      line-height: 29px;
+    }
+
+    .about-text p + p {
+      margin-top: 25px;
+    }
+
+    .about-col-left .pill {
+      margin-top: 35px;
+    }
+
+    .about-col-mid {
+      padding-top: 230px;
+      padding-left: 35%;
+    }
+
+    .about-photo-mid {
+      width: 310px;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      background-color: var(--img-bg);
+    }
+
+    .about-col-right {
+      padding-top: 110px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .about-photo-right {
+      width: 230px;
+      height: 325px;
+      object-fit: cover;
+      background-color: var(--img-bg);
+    }
+
+    /* Services */
+    .services-intro {
+      padding-top: 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .lead-statement {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 45px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .services-intro .lead-statement {
+      max-width: 480px;
+    }
+
+    .services-grid {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 70px;
+      row-gap: 85px;
+    }
+
+    .service-item__top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .service-item__num {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink);
+    }
+
+    .service-disc {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .service-item__name {
+      margin-top: 28px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 34px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .service-item__desc {
+      margin-top: 25px;
+      font-size: 16px;
+      line-height: 29px;
+      color: var(--ink);
+    }
+
+    .service-item__note {
+      margin-top: 32px;
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--ink);
+    }
+
+    .services-more {
+      margin-top: 110px;
+      text-align: center;
+    }
+
+    /* Symptoms */
+    .symptoms-intro {
+      padding-top: 70px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .symptoms-intro__text {
+      max-width: 550px;
+      font-size: 16px;
+      line-height: 27px;
+      color: var(--ink);
+    }
+
+    .symptoms-grid {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 55px;
+      row-gap: 35px;
+      align-items: start;
+    }
+
+    .symptoms-col {
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .symptom-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .symptom-bullet {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      flex-shrink: 0;
+      margin-top: 10px;
+    }
+
+    .symptom-text {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      line-height: 34px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .symptoms-foot {
+      margin-top: 100px;
+      padding-top: 30px;
+      border-top: 1px solid var(--line-rule);
+      font-size: 16px;
+      line-height: 29px;
+      color: var(--ink);
+    }
+
+    /* Principles */
+    .principles-grid {
+      padding-top: 65px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 120px;
+      row-gap: 130px;
+    }
+
+    .principle-heading {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+
+    .principle-desc {
+      margin-top: 30px;
+      font-size: 16px;
+      line-height: 29px;
+      color: var(--ink);
+    }
+
+    /* Doctor */
+    .doctor-content {
+      padding-top: 60px;
+    }
+
+    .doctor-row {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: 36% 36% 28%;
+      align-items: end;
+      gap: 0;
+    }
+
+    .doctor-col {
+      padding-right: 40px;
+    }
+
+    .doctor-col:last-child {
+      padding-right: 0;
+    }
+
+    .doctor-quote {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      line-height: 35px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .doctor-bio p + p {
+      margin-top: 22px;
+    }
+
+    .doctor-signoff {
+      margin-top: 35px;
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--ink);
+    }
+
+    .doctor-portrait-wrap {
+      margin-top: 170px;
+      margin-left: -180px;
+      width: 480px;
+      height: 625px;
+      overflow: hidden;
+      background-color: var(--portrait-bg);
+    }
+
+    .doctor-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .doctor-link-wrap {
+      margin-top: 55px;
+    }
+
+    /* First visit */
+    .first-visit-grid {
+      padding-top: 65px;
+      display: grid;
+      grid-template-columns: 40% 60%;
+      gap: 0;
+      align-items: start;
+    }
+
+    .first-visit-left {
+      padding-right: 48px;
+    }
+
+    .bring-list {
+      margin-top: 45px;
+      list-style: none;
+      font-size: 16px;
+      line-height: 29px;
+    }
+
+    .bring-list li + li {
+      margin-top: 8px;
+    }
+
+    .visit-process-heading {
+      margin-top: 110px;
+    }
+
+    .steps-grid {
+      margin-top: 45px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 70px;
+      row-gap: 35px;
+    }
+
+    .step-item {
+      border-left: 1px solid var(--line-chapter);
+      padding-left: 30px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .step-text {
+      font-size: 16px;
+      line-height: 29px;
+      color: var(--ink);
+    }
+
+    .first-visit-right .pill {
+      margin-top: 65px;
+    }
+
+    /* Facility gallery */
+    .facility-head {
+      padding-top: 65px;
+    }
+
+    .facility-desc {
+      margin-top: 30px;
+      max-width: 580px;
+      font-size: 16px;
+      line-height: 29px;
+    }
+
+    .gallery-grid {
+      margin-top: 110px;
+      display: grid;
+      grid-template-columns: 33% 33% 34%;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .gallery-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .gallery-frame {
+      overflow: hidden;
+      background-color: var(--img-bg);
+      width: 100%;
+    }
+
+    .gallery-frame--tall {
+      height: 500px;
+    }
+
+    .gallery-frame--half {
+      height: 240px;
+    }
+
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms ease;
+    }
+
+    .gallery-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .facility-action {
+      margin-top: 60px;
+    }
+
+    /* FAQ */
+    .faq-content {
+      padding-top: 60px;
+    }
+
+    .faq-list {
+      margin-top: 50px;
+    }
+
+    .faq-row {
+      display: flex;
+      align-items: baseline;
+      gap: 30px;
+      padding: 45px 0;
+      border-bottom: 1px solid var(--line-rule);
+      transition: border-color 220ms ease;
+    }
+
+    .faq-row:hover {
+      border-bottom-color: var(--ink);
+    }
+
+    .faq-num {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .faq-q {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 36px;
+      font-weight: 400;
+      color: var(--ink);
+      transition: transform 220ms ease-out;
+    }
+
+    .faq-row:hover .faq-q {
+      transform: translateX(8px);
+    }
+
+    .faq-more {
+      margin-top: 55px;
+    }
+
+    /* Access */
+    .access-grid {
+      padding-top: 65px;
+      padding-bottom: 80px;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      align-items: start;
+    }
+
+    .hours-table {
+      margin-top: 55px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 110px;
+      row-gap: 10px;
+      font-size: 13px;
+      line-height: 23px;
+      color: var(--ink);
+    }
+
+    .hours-note {
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--ink);
+    }
+
+    .access-phone {
+      margin-top: 80px;
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 62px;
+      line-height: 68px;
+      font-weight: 400;
+      letter-spacing: -1.9px;
+      color: var(--ink);
+      transition: color 180ms ease;
+    }
+
+    .access-phone:hover {
+      color: var(--accent-hover);
+    }
+
+    .access-subhead {
+      margin-top: 80px;
+    }
+
+    .access-address {
+      margin-top: 28px;
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--ink);
+    }
+
+    .access-address p + p {
+      margin-top: 16px;
+    }
+
+    .access-left .pill {
+      margin-top: 40px;
+    }
+
+    .access-right {
+      padding-top: 90px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .access-map {
+      width: 650px;
+      max-width: 100%;
+      height: 500px;
+      object-fit: contain;
+    }
+
+    /* Footer */
+    .site-footer {
+      min-height: 420px;
+      padding-top: 60px;
+      padding-bottom: 48px;
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--ink);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 42% 26% 19% 13%;
+      align-items: start;
+    }
+
+    .footer-heading {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .footer-block + .footer-block {
+      margin-top: 35px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink);
+      transition: color 180ms ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-hover);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-disc {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease;
+    }
+
+    .social-disc:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .footer-bottom {
+      margin-top: 35px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-rule);
+      font-size: 13px;
+      line-height: 21px;
+      color: var(--muted);
+    }
+
+    /* Mobile fixed bar (brief requirement) */
+    .mobile-fixed-bar {
+      display: none;
+    }
+
+    /* Responsive: <= 1100px */
+    @media (max-width: 1100px) {
+      .hero-headline {
+        font-size: 64px;
+        line-height: 68px;
+        letter-spacing: -2px;
+      }
+
+      .hero-line--2 {
+        padding-left: 280px;
+      }
+
+      .hero-sunflower {
+        width: 300px;
+        opacity: 0.72;
+        right: 4%;
+      }
+
+      .section-heading {
+        font-size: 50px;
+        line-height: 56px;
+      }
+
+      .principle-heading {
+        font-size: 36px;
+        line-height: 44px;
+      }
+
+      .access-phone {
+        font-size: 43px;
+        line-height: 50px;
+      }
+
+      .doctor-portrait-wrap {
+        margin-left: 0;
+      }
+
+      .header-info {
+        display: none;
+      }
+    }
+
+    /* Responsive: <= 760px */
+    @media (max-width: 760px) {
+      body {
+        padding-bottom: 64px;
+      }
+
+      .site-header {
+        height: auto;
+        padding-top: 20px;
+        padding-bottom: 16px;
+        align-items: center;
+      }
+
+      .header-nav,
+      .header-info,
+      .header-contact-pill {
+        display: none;
+      }
+
+      .header-left {
+        gap: 12px;
+        align-items: center;
+      }
+
+      .phone-pill {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding-top: 48px;
+        min-height: auto;
+      }
+
+      .hero-headline {
+        font-size: 43px;
+        line-height: 48px;
+        letter-spacing: -1.2px;
+      }
+
+      .hero-line--2,
+      .hero-line--3 {
+        padding-left: 0;
+      }
+
+      .geo-group svg {
+        transform: scale(0.55);
+        transform-origin: left center;
+      }
+
+      .hero-sunflower {
+        position: static;
+        width: 240px;
+        height: 540px;
+        margin: 40px auto 0;
+        opacity: 1;
+      }
+
+      .hours-row {
+        margin-top: 48px;
+        grid-template-columns: 1fr;
+      }
+
+      .hours-row__item {
+        padding-left: 0;
+        padding-right: 0;
+        flex-wrap: wrap;
+      }
+
+      .about-grid,
+      .services-grid,
+      .principles-grid,
+      .doctor-row,
+      .first-visit-grid,
+      .access-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-col-mid {
+        padding-top: 40px;
+        padding-left: 0;
+      }
+
+      .about-photo-mid {
+        width: 100%;
+      }
+
+      .about-col-right {
+        padding-top: 24px;
+        justify-content: flex-start;
+      }
+
+      .about-photo-right {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+      }
+
+      .services-intro {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .services-grid {
+        row-gap: 56px;
+      }
+
+      .symptoms-intro {
+        flex-direction: column;
+      }
+
+      .symptoms-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 24px;
+        row-gap: 24px;
+      }
+
+      .symptom-text {
+        font-size: 19px;
+        line-height: 26px;
+      }
+
+      .symptom-bullet {
+        margin-top: 6px;
+      }
+
+      .principles-grid {
+        row-gap: 56px;
+      }
+
+      .doctor-col {
+        padding-right: 0;
+        margin-bottom: 24px;
+      }
+
+      .doctor-portrait-wrap {
+        margin: 48px auto 0;
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+        aspect-ratio: 480 / 625;
+      }
+
+      .first-visit-left {
+        padding-right: 0;
+        margin-bottom: 48px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .gallery-col {
+        display: contents;
+      }
+
+      .gallery-frame--tall,
+      .gallery-frame--half {
+        height: auto;
+        aspect-ratio: 4 / 3;
+      }
+
+      .gallery-frame--last {
+        grid-column: 1 / -1;
+      }
+
+      .faq-row {
+        padding: 28px 0;
+        gap: 16px;
+      }
+
+      .faq-q {
+        font-size: 21px;
+        line-height: 30px;
+      }
+
+      .hours-table {
+        column-gap: 32px;
+      }
+
+      .access-right {
+        padding-top: 48px;
+        justify-content: center;
+      }
+
+      .access-map {
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 24px;
+      }
+
+      .mobile-fixed-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 58px;
+        background-color: var(--bg);
+        border-top: 1px solid var(--ink);
+        z-index: 100;
+      }
+
+      .mobile-fixed-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink);
+        white-space: nowrap;
+        border-right: 1px solid var(--line-rule);
+      }
+
+      .mobile-fixed-bar a:last-child {
+        border-right: none;
+      }
+
+      .mobile-fixed-bar a:first-child {
+        background-color: var(--ink);
+        color: var(--bg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header container" id="home">
+    <div class="header-left">
+      <a href="#home" class="wordmark">
+        <span class="wordmark-main">HINATA</span>
+        <span class="wordmark-sub">MEDICAL CLINIC</span>
+      </a>
+      <a href="tel:00-0000-0000" class="phone-pill">
+        <span class="phone-pill__disc" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </span>
+        <span>00-0000-0000</span>
+      </a>
+    </div>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#home" class="is-active">Home</a>
+      <a href="#about">About us</a>
+      <a href="#services">Services</a>
+      <a href="#doctor">Doctor</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="header-info">
+        <p>000-0000<br>0-chome 0-0, 000 Town, 000 City, 000 Prefecture</p>
+        <p>Open: Mon, Tue, Wed, Fri, Sat<br>9:00-12:00 / 15:00-18:00<br>Closed: Thu, Sun, Holidays</p>
+      </div>
+      <a href="#access" class="pill header-contact-pill">Contact</a>
+      <button type="button" class="pill menu-toggle" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu-panel" id="mobile-menu">
+    <nav class="mobile-menu-grid" aria-label="Mobile navigation">
+      <a href="#home" class="is-active">Home</a>
+      <a href="#about">About us</a>
+      <a href="#services">Services</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#access">Opening hours &amp; access</a>
+      <a href="#access">Contact</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="chapter-head">
+        <p class="chapter-label">Welcome</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="hero-body">
+        <h1 class="hero-headline">
+          <span class="hero-line">Your health,</span>
+          <span class="hero-line hero-line--2">
+            <span>your peace of mind,</span>
+            <span class="geo-group" aria-hidden="true">
+              <svg width="46" height="46" viewBox="0 0 46 46" fill="#302b22"><rect x="0" y="0" width="46" height="46"/></svg>
+              <svg width="46" height="46" viewBox="0 0 46 46" fill="#302b22"><path d="M0 46 A46 46 0 0 1 46 0 L46 46 Z"/></svg>
+            </span>
+            <span>always</span>
+          </span>
+          <span class="hero-line hero-line--3">
+            <span>by your side.</span>
+            <span class="geo-group" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="#302b22"><rect x="0" y="0" width="32" height="32"/></svg>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="#302b22"><polygon points="0,40 40,40 0,0"/></svg>
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="#302b22"><path d="M0 0 A40 40 0 0 1 40 40 L0 40 Z"/></svg>
+            </span>
+          </span>
+        </h1>
+
+        <p class="hero-lead">Your trusted neighborhood doctor for everyday health concerns and chronic disease care. We listen carefully to each person's concerns and provide clear, attentive care. Please feel free to consult us about anything, no matter how small.</p>
+
+        <div class="hero-actions">
+          <a href="#services" class="pill pill--filled">View services</a>
+          <a href="#first-visit" class="pill">First-time visitors</a>
+        </div>
+
+        <img class="hero-sunflower" data-img="0" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/0.webp" alt="illustration cutout: tall botanical sunflower with slender winding terracotta stem, narrow green leaves, and open golden yellow flower head in loose ink outlines">
+
+        <div class="hours-row">
+          <div class="hours-row__item">
+            <div class="hours-row__left">
+              <span class="hours-row__num">01</span>
+              <span class="hours-row__name">General Internal Medicine</span>
+            </div>
+            <span class="hours-row__time">9:00-12:00 / 15:00-18:00</span>
+          </div>
+          <div class="hours-row__item">
+            <div class="hours-row__left">
+              <span class="hours-row__num">02</span>
+              <span class="hours-row__name">Lifestyle Diseases</span>
+            </div>
+            <span class="hours-row__time">9:00-12:00 / 15:00-18:00</span>
+          </div>
+          <div class="hours-row__item">
+            <div class="hours-row__left">
+              <span class="hours-row__num">03</span>
+              <span class="hours-row__name">Nephrology</span>
+            </div>
+            <span class="hours-row__time">9:00-12:00 / 15:00-18:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="container" id="about">
+      <div class="chapter-head">
+        <p class="chapter-label">About us</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="about-grid">
+        <div class="about-col-left">
+          <h2 class="section-heading">A clinic where<br>people in the<br>community can<br>consult easily.</h2>
+          <div class="about-text">
+            <p>We aim to be a nearby medical facility that supports the health of local residents, so they can spend their days with peace of mind.</p>
+            <p>In addition to sudden illness, we handle a wide range of health concerns, including treatment for lifestyle diseases and follow-up after health checkups. We value dialogue with patients and strive to provide care that takes into account each person's living environment and feelings.</p>
+          </div>
+          <a href="#approach" class="pill">Learn more about our clinic</a>
+        </div>
+
+        <div class="about-col-mid">
+          <img class="about-photo-mid" data-img="1" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/1.jpg" alt="Bright clinic reception and waiting area with staff in white coats behind a pale counter and a seated visitor">
+        </div>
+
+        <div class="about-col-right">
+          <img class="about-photo-right" data-img="2" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/2.jpg" alt="Clinic entrance with glass door, yellow HINATA sign, red cross, notice board, and leafy green tree">
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="container" id="services">
+      <div class="chapter-head">
+        <p class="chapter-label">Services</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="services-intro">
+        <p class="lead-statement">We provide comprehensive care for<br>your health.</p>
+        <a href="#services" class="text-link">View all services</a>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-item">
+          <div class="service-item__top">
+            <span class="service-item__num">01</span>
+            <span class="service-disc" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M5 20a7 7 0 0 1 14 0"/>
+                <line x1="12" y1="6" x2="12" y2="10"/>
+                <line x1="10" y1="8" x2="14" y2="8"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="service-item__name">General Internal Medicine</h3>
+          <p class="service-item__desc">We treat various health problems that arise in daily life, such as fever, cough, sore throat, headache, abdominal pain, and dizziness.</p>
+        </article>
+
+        <article class="service-item">
+          <div class="service-item__top">
+            <span class="service-item__num">02</span>
+            <span class="service-disc" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="service-item__name">Lifestyle Diseases</h3>
+          <p class="service-item__desc">We treat high blood pressure, diabetes, and dyslipidemia, supporting ongoing health management tailored to each patient's lifestyle.</p>
+        </article>
+
+        <article class="service-item">
+          <div class="service-item__top">
+            <span class="service-item__num">03</span>
+            <span class="service-disc" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5a4 4 0 0 0-4 4v5a5 5 0 0 0 5 5 3 3 0 0 0 3-3v-2a2 2 0 0 0-2-2H9"/>
+                <path d="M15 5a4 4 0 0 1 4 4v5a5 5 0 0 1-5 5"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="service-item__name">Nephrology</h3>
+          <p class="service-item__desc">Please consult us about kidney-related symptoms and test results, such as decreased kidney function, protein in urine, blood in urine, and swelling.</p>
+        </article>
+
+        <article class="service-item">
+          <div class="service-item__top">
+            <span class="service-item__num">04</span>
+            <span class="service-disc" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/>
+                <circle cx="16" cy="15" r="3"/>
+                <line x1="18.5" y1="17.5" x2="21" y2="20"/>
+                <line x1="8" y1="8" x2="12" y2="8"/>
+                <line x1="8" y1="12" x2="11" y2="12"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="service-item__name">Health Checkups &amp; Testing</h3>
+          <p class="service-item__desc">We handle various tests for early disease detection and health management, as well as consultations after health checkups.</p>
+          <p class="service-item__note">We also accept optional (self-pay) tests. Please contact us for details.</p>
+        </article>
+
+        <article class="service-item">
+          <div class="service-item__top">
+            <span class="service-item__num">05</span>
+            <span class="service-disc" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="service-item__name">Vaccinations</h3>
+          <p class="service-item__desc">We provide various vaccines for infection prevention and health maintenance.</p>
+          <p class="service-item__note">Please contact us for details on vaccines available.</p>
+        </article>
+
+        <article class="service-item">
+          <div class="service-item__top">
+            <span class="service-item__num">06</span>
+            <span class="service-disc" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="service-item__name">Health Consultations</h3>
+          <p class="service-item__desc">If you have concerns about health checkup results or feel uneasy about your condition, please feel free to consult us.</p>
+          <p class="service-item__note">We also provide lifestyle guidance and support for ongoing health management.</p>
+        </article>
+      </div>
+
+      <div class="services-more">
+        <a href="#services" class="text-link text-link--accent">View all services</a>
+      </div>
+    </section>
+
+    <!-- Symptoms -->
+    <section class="container" id="symptoms">
+      <div class="chapter-head">
+        <p class="chapter-label">If you have any of these symptoms</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="symptoms-intro">
+        <h2 class="section-heading">Do any of these apply to you?</h2>
+        <p class="symptoms-intro__text">We provide treatment for various health concerns, from everyday symptoms to lifestyle diseases. If you have any of the following symptoms or health concerns, please feel free to consult us.</p>
+      </div>
+
+      <div class="symptoms-grid">
+        <div class="symptoms-col">
+          <div class="symptom-item">
+            <span class="symptom-bullet" aria-hidden="true"></span>
+            <p class="symptom-text">Persistent cough or sore throat</p>
+          </div>
+        </div>
+        <div class="symptoms-col">
+          <div class="symptom-item">
+            <span class="symptom-bullet" aria-hidden="true"></span>
+            <p class="symptom-text">Headaches or dizziness</p>
+          </div>
+          <div class="symptom-item">
+            <span class="symptom-bullet" aria-hidden="true"></span>
+            <p class="symptom-text">Feeling easily fatigued or run down</p>
+          </div>
+          <div class="symptom-item">
+            <span class="symptom-bullet" aria-hidden="true"></span>
+            <p class="symptom-text">Concerns about blood pressure or blood sugar</p>
+          </div>
+        </div>
+        <div class="symptoms-col">
+          <div class="symptom-item">
+            <span class="symptom-bullet" aria-hidden="true"></span>
+            <p class="symptom-text">Noticeable swelling in legs or face</p>
+          </div>
+          <div class="symptom-item">
+            <span class="symptom-bullet" aria-hidden="true"></span>
+            <p class="symptom-text">Abnormalities noted on health checkup</p>
+          </div>
+          <div class="symptom-item">
+            <span class="symptom-bullet" aria-hidden="true"></span>
+            <p class="symptom-text">Concerns about urine test results</p>
+          </div>
+        </div>
+        <div class="symptoms-col">
+          <div class="symptom-item">
+            <span class="symptom-bullet" aria-hidden="true"></span>
+            <p class="symptom-text">Not sure which department to visit</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="symptoms-foot">If you have any symptoms or health concerns, please feel free to consult us.</p>
+    </section>
+
+    <!-- Principles -->
+    <section class="container" id="approach">
+      <div class="chapter-head">
+        <p class="chapter-label">Our approach</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="principles-grid">
+        <div>
+          <h3 class="principle-heading">As your nearby<br>primary care doctor</h3>
+          <p class="principle-desc">From everyday health issues to managing chronic conditions, we aim to be a medical facility where local residents can feel safe coming to consult us.</p>
+        </div>
+        <div>
+          <h3 class="principle-heading">Valuing dialogue<br>with patients</h3>
+          <p class="principle-desc">We carefully listen to patients' stories and explain symptoms, test results, and treatment plans as clearly as possible.</p>
+        </div>
+        <div>
+          <h3 class="principle-heading">Care tailored<br>to each individual</h3>
+          <p class="principle-desc">We consider age, lifestyle habits, and medical history, and strive to provide care suited to each patient's situation.</p>
+        </div>
+        <div>
+          <h3 class="principle-heading">Coordination with<br>local medical facilities</h3>
+          <p class="principle-desc">When more specialized testing or treatment is needed, we refer patients to appropriate facilities so they can receive the care they need.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor -->
+    <section class="container" id="doctor">
+      <div class="chapter-head">
+        <p class="chapter-label">Doctor</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="doctor-content">
+        <h2 class="section-heading">The doctor</h2>
+
+        <div class="doctor-row">
+          <div class="doctor-col">
+            <p class="doctor-quote">We want to be a trusted, accessible presence people can feel safe turning to.</p>
+          </div>
+          <div class="doctor-col doctor-bio">
+            <p>Welcome. At our clinic, we value not only the symptoms patients are experiencing, but also the living environments and concerns behind them.</p>
+            <p>Sometimes it can be hard to tell whether or not you should go to the hospital when something feels off about your health. We hope to be a place where people can come talk to us easily in those moments.</p>
+          </div>
+          <div class="doctor-col">
+            <p>As a doctor supporting the health of local residents, I will continue to face each person sincerely.</p>
+            <p class="doctor-signoff">Director, Hinata Internal Medicine Clinic<br>&#9675;&#9675; &#9675;&#9675;</p>
+          </div>
+        </div>
+
+        <div class="doctor-portrait-wrap">
+          <img class="doctor-portrait" data-img="3" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/3.jpg" alt="Clinic director smiling warmly in a white coat over a pale blue shirt, seated in an armchair in his office">
+        </div>
+
+        <div class="doctor-link-wrap">
+          <a href="#doctor" class="text-link">View doctor introduction &amp; profile</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- First visit -->
+    <section class="container" id="first-visit">
+      <div class="chapter-head">
+        <p class="chapter-label">For first-time visitors</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="first-visit-grid">
+        <div class="first-visit-left">
+          <p class="lead-statement">We guide you through<br>the process from<br>reception to<br>examination, so<br>first-time visitors<br>can feel at ease.</p>
+        </div>
+
+        <div class="first-visit-right">
+          <h2 class="section-heading">What to bring</h2>
+          <ul class="bring-list">
+            <li>- My Number insurance card or qualification confirmation card, etc.</li>
+            <li>- Medication booklet, various medical certificates, referral letters, health checkup or test results (if you have them)</li>
+          </ul>
+
+          <h2 class="section-heading visit-process-heading">Visit process</h2>
+          <div class="steps-grid">
+            <div class="step-item">
+              <p class="step-num">STEP 01</p>
+              <p class="step-text">Arrive &amp; check in at reception</p>
+            </div>
+            <div class="step-item">
+              <p class="step-num">STEP 02</p>
+              <p class="step-text">Fill out the intake questionnaire</p>
+            </div>
+            <div class="step-item">
+              <p class="step-num">STEP 03</p>
+              <p class="step-text">Examination &amp; tests if needed</p>
+            </div>
+            <div class="step-item">
+              <p class="step-num">STEP 04</p>
+              <p class="step-text">Payment &amp; information about your next visit</p>
+            </div>
+          </div>
+
+          <a href="#first-visit" class="pill">First-time visitor guide</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facility gallery -->
+    <section class="container" id="facility">
+      <div class="chapter-head">
+        <p class="chapter-label">Facility introduction</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="facility-head">
+        <h2 class="section-heading">A comfortable, welcoming space.</h2>
+        <p class="facility-desc">We strive to create a clean, comfortable environment where patients can receive care in a relaxed manner.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-col">
+          <div class="gallery-frame gallery-frame--tall">
+            <img data-img="4" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/4.jpg" alt="Low cream-colored clinic building exterior with flat roof, red cross, HINATA sign, glass doors, and greenery">
+          </div>
+        </div>
+        <div class="gallery-col">
+          <div class="gallery-frame gallery-frame--half">
+            <img data-img="5" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/5.jpg" alt="Clinic reception counter and waiting area with staff in white coats and a seated visitor">
+          </div>
+          <div class="gallery-frame gallery-frame--half">
+            <img data-img="6" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/6.jpg" alt="Clean examination room with doctor in white coat beside exam bed, lamp, cabinets, and blood-pressure monitor">
+          </div>
+        </div>
+        <div class="gallery-col">
+          <div class="gallery-frame gallery-frame--half">
+            <img data-img="7" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/7.jpg" alt="Treatment and testing room with doctor working at a counter beside cabinets, monitor, and medical equipment">
+          </div>
+          <div class="gallery-frame gallery-frame--half gallery-frame--last">
+            <img data-img="8" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/8.jpg" alt="Waiting area with a visitor seated at the reception counter while two staff members attend behind it">
+          </div>
+        </div>
+      </div>
+
+      <div class="facility-action">
+        <a href="#facility" class="pill">About our facility &amp; equipment</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container" id="faq">
+      <div class="chapter-head">
+        <p class="chapter-label">FAQ</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="faq-content">
+        <h2 class="lead-statement">Frequently Asked Questions</h2>
+
+        <div class="faq-list">
+          <a href="#faq" class="faq-row">
+            <span class="faq-num">01</span>
+            <span class="faq-q">Do I need an appointment for my first visit?</span>
+          </a>
+          <a href="#faq" class="faq-row">
+            <span class="faq-num">02</span>
+            <span class="faq-q">Is there parking?</span>
+          </a>
+          <a href="#faq" class="faq-row">
+            <span class="faq-num">03</span>
+            <span class="faq-q">Can I consult about my health checkup results?</span>
+          </a>
+          <a href="#faq" class="faq-row">
+            <span class="faq-num">04</span>
+            <span class="faq-q">Can I ask about medication prescribed at another hospital?</span>
+          </a>
+          <a href="#faq" class="faq-row">
+            <span class="faq-num">05</span>
+            <span class="faq-q">Can I be seen if I have a fever?</span>
+          </a>
+        </div>
+
+        <div class="faq-more">
+          <a href="#faq" class="text-link text-link--accent">See more</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access -->
+    <section class="container" id="access">
+      <div class="chapter-head">
+        <p class="chapter-label">Opening hours &amp; access</p>
+        <hr class="chapter-rule">
+      </div>
+
+      <div class="access-grid">
+        <div class="access-left">
+          <h2 class="section-heading">Opening hours</h2>
+
+          <div class="hours-table">
+            <span>Mon, Tue, Wed, Fri</span>
+            <span>9:00-12:00 / 15:00-18:00</span>
+            <span>Sat</span>
+            <span>9:00-12:00</span>
+          </div>
+          <p class="hours-note">Closed: Thu, Sun, Holidays</p>
+          <p class="hours-note">Note: Opening hours may change.<br>Please check our announcements before your visit.</p>
+
+          <a href="tel:00-0000-0000" class="access-phone">00-0000-0000</a>
+
+          <h2 class="section-heading access-subhead">Access</h2>
+          <div class="access-address">
+            <p>000-0000<br>0-chome 0-0, 000 Town, 000 City, 000 Prefecture</p>
+            <p>8 min walk from 000 Station<br>Dedicated parking available</p>
+          </div>
+
+          <a href="#access" class="pill">View access details</a>
+        </div>
+
+        <div class="access-right">
+          <img class="access-map" data-img="9" src="https://images.tryjuice.ai/assets/gen_BZMLriFpQGamBU-nC6yzqoEz/9.webp" alt="Hand-drawn neighborhood map cutout showing surrounding buildings, main road, station, and Hinata Internal Medicine Clinic">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="wordmark">
+          <span class="wordmark-main">HINATA</span>
+          <span class="wordmark-sub">MEDICAL CLINIC</span>
+        </a>
+      </div>
+
+      <div>
+        <div class="footer-block">
+          <p class="footer-heading">Opening hours</p>
+          <p>Mon, Tue, Wed, Fri, Sat<br>9:00-12:00 / 15:00-18:00<br>Closed: Thu, Sun, Holidays</p>
+        </div>
+        <div class="footer-block">
+          <p class="footer-heading">Address</p>
+          <p>000-0000<br>0-chome 0-0, 000 Town, 000 City, 000 Prefecture</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-heading">Links</p>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#doctor">Doctor</a></li>
+          <li><a href="#first-visit">First-time visitors</a></li>
+          <li><a href="#facility">Facility introduction</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#access">Access</a></li>
+          <li><a href="#home">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-heading">Social</p>
+        <div class="social-row">
+          <a href="#home" class="social-disc" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          <a href="#home" class="social-disc" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      Copyright &copy; HINATA MEDICAL CLINIC.
+    </div>
+  </footer>
+
+  <!-- Mobile fixed action bar -->
+  <nav class="mobile-fixed-bar" aria-label="Quick actions">
+    <a href="tel:00-0000-0000">Call</a>
+    <a href="#access">Hours</a>
+    <a href="#access">Access</a>
+  </nav>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.menu-toggle');
+      var panel = document.getElementById('mobile-menu');
+      if (!toggle || !panel) return;
+
+      toggle.addEventListener('click', function () {
+        var isOpen = panel.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      var links = panel.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function () {
+          panel.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
