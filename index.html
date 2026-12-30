@@ -310,7 +310,7 @@ body.guest .ov { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
 .bond b.low { color: #ff8a7a; }
 
 /* week overlay */
-.ov { position: fixed; inset: 0; z-index: 50; background: rgba(12, 14, 30, .92); display: grid; place-items: center; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.ov { position: fixed; inset: 0; z-index: 50; background: #0c0e1e; display: grid; place-items: center; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .ovin { width: min(408px, 100%); display: grid; gap: 10px; }
 .ovdate { position: relative; height: 2.2em; overflow: hidden; color: var(--paper); font-size: 1.3rem; text-align: center; }
 .ovdate span { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -346,7 +346,7 @@ body.guest .ov { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
 .wkseed { display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #fff6d6; border-radius: 4px; line-height: 1.35; } .wkseed .wks { flex: none; font-size: .74rem; color: #96600a; } .wkseed b { flex: 1; min-width: 0; font-size: .92rem; }
 .wkln { font-size: .82rem; line-height: 1.45; padding-left: 1.2em; position: relative; color: var(--muted); } .wkln::before { content: "・"; position: absolute; left: 0; } .wkln.up { color: #1c7a5c; } .wkln.up::before { content: "▲"; font-size: .7em; top: .25em; } .wkln.dn { color: var(--warn); } .wkln.dn::before { content: "▼"; font-size: .7em; top: .25em; }
 .wklow > div, .wkst, .wkearn, .wkcond { animation: pop .2s steps(3) both; } .still { animation: none !important; }
-.ov.bigov { z-index: 60; align-items: center; }
+.ov.bigov { z-index: 60; background: rgba(12, 14, 30, .92); align-items: center; }
 .bigcard { width: min(330px, 100%); position: relative; display: grid; gap: 8px; justify-items: center; text-align: center; padding: 16px 16px 18px; border: 4px solid var(--spot); border-radius: 8px; background: #fff8e0; animation: bigin .28s steps(5) both; }
 .bigov.bad .bigcard { border-color: var(--warn); background: #fdeae6; }
 .bigk { font-size: 1rem; padding: 1px 12px; background: var(--ink); color: var(--spot); border-radius: 4px; } .bigov.bad .bigk { color: #ffb8ac; }
@@ -365,7 +365,6 @@ body.guest .ov { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
 .now .dots { display: flex; gap: 7px; } .now .dots i { width: 8px; height: 8px; border: 2px solid var(--muted); border-radius: 50%; } .now .dots i.on { background: var(--muted); }
 .ovin.rdone > .lvbox, .ovin.rdone > .ovcap, .ovin.rdone > .lvtime, .ovin.rdone > .ovskip { display: none; }
 .ovin.rdone > .ovres { background: none; border: 0; padding: 0; gap: 8px; min-height: 0; font-size: .92rem; }
-.ov:has(> .rdone) { background: #0d0f20; }
 .rcard { background: var(--paper); border: 3px solid var(--ink); border-radius: 6px; padding: 10px 12px; }
 .rhero { text-align: center; } .rhero small, .rtile small, .rjudge small { display: block; font-size: .8rem; color: var(--muted); }
 .rhero > b { display: block; font-weight: 400; font-size: 2.9rem; line-height: 1.2; color: #8a5c00; } .rhero > b.ng { color: #5a6480; } .rhero em { font-style: normal; display: block; } .rhero em.up { color: var(--good); } .rhero em.dn { color: var(--warn); }
@@ -387,7 +386,7 @@ body.guest .ov { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
 
 /* live */
 .ov { overflow-y: auto; align-items: start; padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-.lvbox { position: relative; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--stage-2); width: min(100%, 44vh); margin: 0 auto; }
+.lvbox { position: relative; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--stage-2); width: min(100%, 44vh); box-sizing: border-box; margin: 0 auto; }
 .lvbox canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .lvbox .fx { position: absolute; inset: 0; pointer-events: none; }
 .lt { position: absolute; font-size: 1.2rem; color: #ffe27a; text-shadow: 2px 2px 0 var(--ink); animation: lt 1.2s steps(8) forwards; white-space: nowrap; }
